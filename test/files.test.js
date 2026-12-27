@@ -93,7 +93,7 @@ describe('what lies in a folder', () => {
   const says = (/** @type {Record<string, string>} */ files) => checkCompany(files, { today }).problems.map(problem => `${problem.file}: ${problem.message}`)
 
   test('app.yml: a file that nobody reads is refused, and not passed over', t => {
-    const files = readCompany(folderWith(t, { 'product-api-refunds/app.yml': company['product-api-refunds/app.yaml'], 'company-org/repositories.yml': 'refunds: checkout\n' }))
+    const files = readCompany(folderWith(t, { 'product-api-refunds/app.yml': company['product-api-refunds/app.yaml'], 'company-org/repositories.yml': 'product-api-refunds: checkout\n' }))
     assert.deepEqual(says(files).sort(), ['company-org/repositories.yml: Nobody reads repositories.yml. Its name has to end in .yaml.', 'product-api-refunds/app.yml: Nobody reads app.yml. Its name has to end in .yaml.'])
   })
   test('a link in place of a file', t => {

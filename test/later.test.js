@@ -44,7 +44,7 @@ test("the first app of the company does not pay for others' old troubles", () =>
 })
 
 test('the name of a retired app is never given again', () => {
-  const answer = checkCompany(withChange(company, 'company-org/repositories.yaml', 'refunds: checkout', 'refunds: {team: checkout, retired: 2027-03-01}'), { today })
+  const answer = checkCompany(withChange(company, 'company-org/repositories.yaml', 'product-api-refunds: checkout', 'product-api-refunds: {team: checkout, retired: 2027-03-01}'), { today })
   assert.deepEqual(linesOf(answer.problems), ['line 3: refunds was retired on 2027-03-01, and its name is never given again. Pick another.'])
 })
 
