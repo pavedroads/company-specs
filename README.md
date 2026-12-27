@@ -35,7 +35,7 @@ product-api-refunds/app.yaml line 11: openFor is not a key. Did you mean openTo?
 | Folder | What stands there |
 |---|---|
 | [`contracts/`](contracts) | one folder for each contract, with its version: a [JSON Schema](https://json-schema.org) for each kind of file, and `mistakes.yaml` with what people get wrong and what we answer |
-| [`words.js`](words.js) | words that programs share: addresses, repositories, roles, environments, labels, states |
+| [`words.js`](words.js) | words that programs share: addresses, repositories, roles, robots, environments, labels, states |
 | [`check/`](check) | the program. It reads one repository or all of them, and says for each mistake the line, what is wrong and what to write instead |
 | [`evidence/`](evidence) | the statements that we sign (copy, ready and the four kinds of permit), and the reasons why one does not count |
 | [`api/`](api) | [what people and programs can ask of Pave](api/pave-v1.yaml), in the form [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.1.html), with an example for each answer and each no |
@@ -84,6 +84,19 @@ namesOf('product-api-payments')     // the same, then each name that it had befo
 Our own repositories say whose they are: `company-specs` belongs to all of us, `platform-cli` to Platform, `security-scanning` to Security. What lives in them can have a name of its own: `platform-cli` holds the command `pave`, and no app can be called `pave` or `cli`.
 
 Never compare a repository's name with an app's name, and never cut the front off yourself. A line that just goes is refused, and so is a `was` that names another app: whoever gets the old name of an app would get its links and its images too.
+
+## A robot goes by its number
+
+Five of our six Apps write on GitHub, and so do three robots of GitHub's own. Each has an account with a number. The name of an account can change, and can go to somebody else. The number stays. So no program of ours compares a login:
+
+```js
+import { isRobot } from '@pavedroads/specs/words'
+
+isRobot(issue.user, 'security-scanning')       // did our scanner write this issue?
+isRobot(commit.author, 'org-admin', 'pave')    // did one of these two make this commit?
+```
+
+A workflow has to say it without a program: `if: github.event.sender.id == 373334347`. There a test compares the number with `words.js`. People go by their number too. It stands in `accounts.yaml` in [company-org](https://github.com/pavedroads/company-org).
 
 ## Does the real Pave keep its description?
 

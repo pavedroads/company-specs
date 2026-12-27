@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, test } from 'node:test'
-import { addressOf, appAddress, appOf, appRepository, buildHome, checkFile, contractOf, isTakenForApps, kindOfPlace, namesOf, pageOf, requestPage, schemas, sharedFileOf, words } from '../index.js'
+import { addressOf, appAddress, appOf, appRepository, buildHome, checkFile, contractOf, isRobot, isTakenForApps, kindOfPlace, namesOf, pageOf, requestPage, schemas, sharedFileOf, words } from '../index.js'
 import { company } from './company.js'
 
 const mine = (/** @type {readonly any[]} */ list) => [...list].map(String).sort()
@@ -49,6 +49,19 @@ test('a branch in a schema asks only for what the check can follow, or the wrong
     for (const [key, one] of Object.entries(part)) look(one, `${at}.${key}`)
   }
   for (const [name, schema] of Object.entries(schemas)) look(schema, name)
+})
+test('a robot is known by the number of its account, whatever it is called today', () => {
+  const { robots, githubApps } = words, name = 'pavedroads-pave[bot]'
+  assert.ok(isRobot({ login: name, id: robots.pave }, 'pave'))
+  assert.ok(isRobot({ login: 'a-new-name[bot]', id: robots.pave }, 'dependabot', 'pave'), 'a new name changes nothing')
+  for (const somebody of [{ login: name, id: 7 }, { login: name }, { login: name, id: String(robots.pave) }, { login: name, id: githubApps.pave }, { id: undefined }, {}, name, robots.pave, null, undefined]) {
+    assert.equal(isRobot(somebody, 'pave'), false, JSON.stringify(somebody))
+  }
+  assert.equal(isRobot({ id: robots.pave }), false, 'somebody has to say which robot')
+  assert.equal(isRobot({}, /** @type {any} */ ('a robot that nobody wrote down')), false)
+  const all = [...Object.values(githubApps), ...Object.values(robots)]
+  assert.equal(new Set(all).size, all.length, 'one number stands for one thing')
+  assert.deepEqual(Object.keys(robots).filter(robot => !['github-actions', 'dependabot', 'web-flow'].includes(robot)), Object.keys(githubApps).filter(app => app !== 'sign-in'))
 })
 test("a kind's page is the page of its contract", () => {
   assert.equal(contractOf('App'), `${words.handbook}/schemas/app-file/v1/`)
