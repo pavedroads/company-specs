@@ -192,7 +192,7 @@ export const namespaces = /** @type {const} */ ({
 export const githubApps = /** @type {const} */ ({ pave: 6385407, 'pave-approval': 6385411, 'org-admin': 6385413, 'org-settings': 6385415, 'security-scanning': 6385416, 'sign-in': 6417790 })
 /** The account of each robot that writes on GitHub: five Apps of ours (`sign-in` writes nothing), and three robots of GitHub's own. A name can change, and can go to somebody else. A number can't. */
 export const robots = /** @type {const} */ ({ pave: 373334347, 'pave-approval': 373334378, 'org-admin': 373334461, 'org-settings': 373334532, 'security-scanning': 373334552, 'github-actions': 41898282, dependabot: 49699333, 'web-flow': 19864447 })
-/** Was it one of these robots? `account` is what GitHub shows as the user, sender, actor, author or committer. One without a number is nobody. @param {unknown} account @param {(keyof typeof robots)[]} names */
+/** Was it one of these robots? `account` is what GitHub shows as the user, sender or actor. One without a number is nobody. Author and committer of a commit count only together with GitHub's signature: anybody can write any address into a commit. @param {unknown} account @param {(keyof typeof robots)[]} names */
 export const isRobot = (account, ...names) => {
   const { id } = /** @type {{ id?: unknown }} */ (account ?? {})
   return typeof id === 'number' && names.some(name => robots[name] === id)
