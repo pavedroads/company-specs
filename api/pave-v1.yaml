@@ -945,7 +945,7 @@ paths:
       x-command: pave agent list
       x-who: [person]
       responses:
-        '200': {description: The agents, content: {application/json: {schema: {$ref: '#/components/schemas/Agents'}, examples: {all: {value: {agents: [{name: upkeep, team: platform, lead: Elin Berg, purpose: Keeps dependencies and images current, level: 3, levels: {update-dependencies: {merchants: 2, checkout: 3, settlement: 2, platform: 3, security: 2}}, counts: true}]}}}}}}
+        '200': {description: The agents, content: {application/json: {schema: {$ref: '#/components/schemas/Agents'}, examples: {all: {value: {agents: [{name: upkeep, team: platform, lead: Elin Berg, purpose: Keeps packages and images current, level: 3, levels: {update-dependencies: {merchants: 2, checkout: 3, settlement: 2, platform: 3, security: 2}}, counts: true}]}}}}}}
         '401': {$ref: '#/components/responses/SignIn'}
         '403': {$ref: '#/components/responses/NotYourRole'}
         '503': {$ref: '#/components/responses/OurTurn'}
