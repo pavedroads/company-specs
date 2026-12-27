@@ -369,7 +369,7 @@
       "record": "R-1093"
     }
   },
-  "porthos": {
+  "scanner": {
     "ready": true,
     "looked": "2027-09-15T05:00:00Z",
     "open": 0

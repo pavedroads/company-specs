@@ -51,13 +51,13 @@ test('a branch in a schema asks only for what the check can follow, or the wrong
   for (const [name, schema] of Object.entries(schemas)) look(schema, name)
 })
 test('a robot is known by the number of its account, whatever it is called today', () => {
-  const { robots, githubApps } = words, name = 'pavedroads-pave[bot]'
-  assert.ok(isRobot({ login: name, id: robots.pave }, 'pave'))
-  assert.ok(isRobot({ login: 'a-new-name[bot]', id: robots.pave }, 'dependabot', 'pave'), 'a new name changes nothing')
-  for (const somebody of [{ login: name, id: 7 }, { login: name }, { login: name, id: String(robots.pave) }, { login: name, id: githubApps.pave }, { id: undefined }, {}, name, robots.pave, null, undefined]) {
-    assert.equal(isRobot(somebody, 'pave'), false, JSON.stringify(somebody))
+  const { robots, githubApps } = words, name = 'pavedroads-platform[bot]'
+  assert.ok(isRobot({ login: name, id: robots.platform }, 'platform'))
+  assert.ok(isRobot({ login: 'a-new-name[bot]', id: robots.platform }, 'dependabot', 'platform'), 'a new name changes nothing')
+  for (const somebody of [{ login: name, id: 7 }, { login: name }, { login: name, id: String(robots.platform) }, { login: name, id: githubApps.platform }, { id: undefined }, {}, name, robots.platform, null, undefined]) {
+    assert.equal(isRobot(somebody, 'platform'), false, JSON.stringify(somebody))
   }
-  assert.equal(isRobot({ id: robots.pave }), false, 'somebody has to say which robot')
+  assert.equal(isRobot({ id: robots.platform }), false, 'somebody has to say which robot')
   assert.equal(isRobot({}, /** @type {any} */ ('a robot that nobody wrote down')), false)
   const all = [...Object.values(githubApps), ...Object.values(robots)]
   assert.equal(new Set(all).size, all.length, 'one number stands for one thing')
@@ -65,16 +65,18 @@ test('a robot is known by the number of its account, whatever it is called today
 })
 test("a kind's page is the page of its contract", () => {
   assert.equal(contractOf('App'), `${words.handbook}/schemas/app-file/v1/`)
-  assert.equal(contractOf('blocked'), `${words.handbook}/schemas/guardrails-lists/v1/`)
+  assert.equal(contractOf('blocked'), `${words.handbook}/schemas/security-guardrails-lists/v1/`)
   for (const [kind, contract] of Object.entries(words.kinds)) assert.equal(contractOf(kind), pageOf.contract(contract))
   assert.equal(pageOf.rule('SEC-04'), `${words.handbook}/rules/sec-04/`)
 })
 
 describe('repositories', () => {
+  /** Every name that the repository of one app has had, and the first one of our shared build. The old ones go when nothing in production was signed under them any more. */
+  const had = ['product-web-merchant-app', 'app-web-merchant-app', 'merchant-app'], oldBuild = 'workflows'
   test('each repository of ours stands in the list of company-org, and calls the shared file for its kind', () => {
     const list = Object.fromEntries(company['company-org/repositories.yaml'].trim().split('\n').map(line => line.split(': ')))
     for (const name of [...words.tools, ...words.plain]) assert.ok(list[name], `${name} has a team`)
-    assert.deepEqual(['platform-cli', 'security-scanning', 'platform-images', 'company-org', 'team-checkout', 'refunds', 'product-api-refunds'].map(sharedFileOf), ['tool.yml', 'tool.yml', 'repository.yml', 'repository.yml', 'repository.yml', 'app.yml', 'app.yml'])
+    assert.deepEqual(['platform-cli', 'security-scanning', 'platform-images', 'company-org', 'team-checkout', 'no-name-of-ours', 'product-api-refunds'].map(sharedFileOf), ['tool.yml', 'tool.yml', 'repository.yml', 'repository.yml', 'repository.yml', 'app.yml', 'app.yml'])
   })
   test('no app is called like a program of ours: in our store its image would lie in the place of that program', () => {
     for (const program of words.programs) {
@@ -87,13 +89,13 @@ describe('repositories', () => {
   })
   test('no app is called like something of ours, with or without the team in front: pave and clusters are images in our store too', () => {
     assert.deepEqual(words.ourThings.filter(name => /^(company|platform|security)-/.test(name)), [])
-    for (const name of ['pave', 'golden-paths', 'cli', 'archetypes', 'platform-cli', 'platform-old-word', 'security-old-word', 'company-old-word', 'clusters', 'porthos', 'scanning', 'security-scanning-results', 'images', 'org', 'specs', 'handbook', 'company-org']) assert.equal(isTakenForApps(name), true, name)
+    for (const name of ['pave', 'cli', 'archetypes', 'platform-cli', 'platform-old-word', 'security-old-word', 'company-old-word', 'clusters', 'scanner', 'scanning', 'security-scanning-results', 'images', 'org', 'specs', 'handbook', 'company-org']) assert.equal(isTakenForApps(name), true, name)
   })
   test('who signed: the shared build, under the name that its repository had when that version came out', () => {
-    assert.deepEqual(['v1.0.0', 'v1.0.1', 'v1.1.0', 'v1.1.12', 'v1.2.0', 'v1.10.0', 'v2.0.0'].map(buildHome), ['workflows', 'workflows', 'workflows', 'workflows', 'platform-workflows', 'platform-workflows', 'platform-workflows'])
+    assert.deepEqual(['v1.0.0', 'v1.0.1', 'v1.1.0', 'v1.1.12', 'v1.2.0', 'v1.10.0', 'v2.0.0'].map(buildHome), [oldBuild, oldBuild, oldBuild, oldBuild, 'platform-workflows', 'platform-workflows', 'platform-workflows'])
   })
   test('which app lives here?', () => {
-    assert.deepEqual(['product-web-merchant-app', 'payments', 'product-api-pave'].map(appOf), ['merchant-app', 'payments', undefined])
+    assert.deepEqual(['product-web-merchant-app', 'product-api-payments', 'product-api-pave'].map(appOf), ['merchant-app', 'payments', undefined])
   })
   test('a repository made from a type and an app leads back to that app, for every type', () => {
     assert.equal(appRepository('api', 'payments'), 'product-api-payments')
@@ -107,14 +109,14 @@ describe('repositories', () => {
     assert.deepEqual(told('teams-letters'), [])
   })
   test('An image from before', () => {
-    assert.deepEqual(namesOf('product-api-payments'), ['product-api-payments', 'app-api-payments', 'payments'])
-    assert.deepEqual(namesOf('app-web-merchant-app'), ['product-web-merchant-app', 'app-web-merchant-app', 'merchant-app'])
+    for (const name of had.slice(0, 2)) assert.deepEqual(namesOf(name), had, name)
+    for (const name of had) assert.equal(appOf(name), 'merchant-app', name)
     for (const name of namesOf('product-job-statements')) assert.equal(appOf(name), 'statements')
-    for (const name of ['platform-cli', 'team-checkout', 'product-api-pave', 'payments']) assert.deepEqual(namesOf(name), [name], 'it never had another name, or nobody can tell which')
+    for (const name of ['platform-cli', 'team-checkout', 'product-api-pave', had[2]]) assert.deepEqual(namesOf(name), [name], 'it never had another name, or nobody can tell which')
   })
   test('nothing of ours is an app, and neither is a name that no app can have', () => {
     for (const ours of [...words.tools, ...words.plain, ...words.ourThings, ...words.programs, 'team-checkout', ...words.takenWords]) for (const name of [ours, appRepository('api', ours)]) assert.equal(appOf(name), undefined, name)
-    for (const name of ['', 'app-', 'product-api', 'product-api-', 'app-payments', 'app-service-payments', 'product-api-app-web-payments', 'product-api-team-checkout', 'product-api-Payments', 'product-api-payments/x', ' payments', 'payments\n', 'product-api-9', appRepository('api', 'x'.repeat(21))])
+    for (const name of ['', 'app-', 'product-api', 'product-api-', 'app-payments', 'app-service-payments', appRepository('api', had[1]), 'product-api-team-checkout', 'product-api-Payments', 'product-api-payments/x', ' payments', 'payments\n', 'product-api-9', appRepository('api', 'x'.repeat(21))])
       assert.equal(appOf(name), undefined, JSON.stringify(name))
   })
 })

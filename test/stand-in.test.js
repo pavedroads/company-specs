@@ -44,12 +44,12 @@ describe('who may ask', () => {
     const { status, body } = ask(new StandIn(), 'upkeep', 'POST /v1/records/R-1077/yes')
     assert.deepEqual([status, body.message], [403, 'No. An agent is never one of the two.'])
   })
-  test('nobody but pave-approval says that somebody agreed', () => {
+  test('nobody but the approval service says that somebody agreed', () => {
     const pave = new StandIn(), answer = { record: 'R-1077', answer: 'yes', by: ['sofia-marques'] }
     for (const who of ['sofia-marques', 'daniel-cho', 'upkeep', 'letterbox-production']) assert.equal(ask(pave, who, 'POST /v1/approval/answers', answer).status, 403, who)
-    assert.deepEqual(ask(pave, 'pave-approval', 'POST /v1/approval/answers', answer).body, { record: 'R-1077', state: 'open' })
-    assert.equal(ask(pave, pass({ iss: 'pave-approval' }), 'POST /v1/approval/answers', { ...answer, answer: 'no', reason: 'Not today' }).body.state, 'refused')
-    assert.equal(ask(pave, 'pave-approval', 'POST /v1/approval/answers', { ...answer, answer: 'no' }).body.message, 'reason is missing. A no says why, so the other person knows what to do.')
+    assert.deepEqual(ask(pave, 'approval', 'POST /v1/approval/answers', answer).body, { record: 'R-1077', state: 'open' })
+    assert.equal(ask(pave, pass({ iss: 'approval' }), 'POST /v1/approval/answers', { ...answer, answer: 'no', reason: 'Not today' }).body.state, 'refused')
+    assert.equal(ask(pave, 'approval', 'POST /v1/approval/answers', { ...answer, answer: 'no' }).body.message, 'reason is missing. A no says why, so the other person knows what to do.')
   })
   test('a yes of a person is a page, and never for their own ask', () => {
     const pave = new StandIn()

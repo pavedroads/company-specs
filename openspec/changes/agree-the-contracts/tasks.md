@@ -40,7 +40,7 @@ A task gets its tick when its whole test has passed. Each open one says what is 
 
 ## 4. Pave's API
 
-- [x] 4.1 Describe the API: who may ask for what, with an example for each answer and each refusal. A stand-in answers from the description alone. The command shows all seven exit codes against it, and a yes that does not come from `pave-approval` is refused.
+- [x] 4.1 Describe the API: who may ask for what, with an example for each answer and each refusal. A stand-in answers from the description alone. The command shows all seven exit codes against it, and a yes that does not come from the approval service is refused.
 - [ ] 4.2 Write the examples for asking twice: a lost answer, two people at once, a failure half way, one key for two different asks. Pave's own tests run the same examples.
   - Seen: the stand-in plays a lost answer, two people with one key, and one key for two asks. Open: a failure half way, and the same examples in the tests of `platform-cli`, which has examples of its own.
 - [x] 4.3 Write the schema of `pave-request.json` with its six asks: an image from main, a preview, a version of a tool, a new copy of a base, the site, news for a team. These are refused: a file with `repository` or `person` in it, a `version` with the key `image`, one with neither of the lists `images` and `files`, and every file from a fork.

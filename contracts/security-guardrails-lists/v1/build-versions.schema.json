@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pavedroads.dev/schemas/guardrails-lists/v1/build-versions.schema.json",
+  "$id": "https://pavedroads.dev/schemas/security-guardrails-lists/v1/build-versions.schema.json",
   "title": "Build versions",
   "description": "The versions of the shared build whose signature counts: security-guardrails/build-versions.yaml. Security adds one, and nobody takes one away while something it signed still runs.",
   "type": "object",

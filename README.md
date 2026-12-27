@@ -52,7 +52,7 @@ npm install --save-exact "github:pavedroads/company-specs#<commit>"
 ```
 
 ```js
-import { checkChange, checkFile, checkRepository, words } from '@pavedroads/specs'
+import { checkChange, checkFile, checkRepository, words } from '@pavedroads/company-specs'
 
 checkFile('product-api-refunds/app.yaml', text)                  // one file by itself
 checkChange(filesOnMain, filesAfterwards)                    // refused only for a problem that the change adds
@@ -73,7 +73,7 @@ product-api-payments: checkout     # the home of payments
 ```
 
 ```js
-import { appOf, appRepository, namesOf } from '@pavedroads/specs/words'
+import { appOf, appRepository, namesOf } from '@pavedroads/company-specs/words'
 
 appRepository('api', 'payments')    // product-api-payments
 appOf('product-api-payments')       // payments
@@ -90,10 +90,10 @@ Never compare a repository's name with an app's name, and never cut the front of
 Five of our six Apps write on GitHub, and so do three robots of GitHub's own. Each has an account with a number. The name of an account can change, and can go to somebody else. The number stays. So no program of ours compares a login:
 
 ```js
-import { isRobot } from '@pavedroads/specs/words'
+import { isRobot } from '@pavedroads/company-specs/words'
 
 isRobot(issue.user, 'security-scanning')       // did our scanner write this issue?
-isRobot(pull.user, 'dependabot', 'pave')       // did one of these two open this pull request?
+isRobot(pull.user, 'dependabot', 'platform')   // did one of these two open this pull request?
 ```
 
 The author and the committer of a commit are different. GitHub finds them by the e-mail address in the commit, and anybody can write any address there. So ask for GitHub's signature too: `commit.verification.verified`, with `web-flow` as the committer.
@@ -118,7 +118,7 @@ curl -H 'Authorization: Bearer leila-haddad' http://127.0.0.1:7091/v1/apps/refun
 The stand-in answers from the examples of the description and nothing else. Your pass is a name from the example company, or a token that nobody checks here. It knows roles, asks for the second factor once more, does one key once, and lets a new app become ready while you look. `Prefer: code=422` or `Prefer: example=still-called` asks for one answer. In a test:
 
 ```js
-import { standIn } from '@pavedroads/specs/stand-in'
+import { standIn } from '@pavedroads/company-specs/stand-in'
 
 const pave = await standIn()                  // pave.address, pave.asked, pave.close()
 pave.prefer = { release: 'a-serious-flaw' }   // this call, this answer, until you take it away

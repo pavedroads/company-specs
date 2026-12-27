@@ -2,7 +2,7 @@
 
 ## Purpose
 
-What anybody may ask of Pave, and how it answers: done, refused, failed or not ready yet. People, agents, our workflows and `pave-approval` ask.
+What anybody may ask of Pave, and how it answers: done, refused, failed or not ready yet. People, agents, our workflows and the approval service ask.
 
 ## ADDED Requirements
 
@@ -27,7 +27,7 @@ Pave SHALL give the command, the portal and an agent the same code and words for
 
 ### Requirement: Every caller is somebody
 
-The API SHALL take an ask only from a person or an agent that has signed in, or from a program of ours with a short pass, and write down who it was, and who stands behind an agent. A yes is given on the approval page (`security-guardrails/approval`): Pave SHALL send a person there, refuse an agent, and believe only `pave-approval`, which calls Pave and is never called.
+The API SHALL take an ask only from a person or an agent that has signed in, or from a program of ours with a short pass, and write down who it was, and who stands behind an agent. A yes is given on the approval page (`security-guardrails/approval`): Pave SHALL send a person there, refuse an agent, and believe only the approval service, which calls Pave and is never called.
 
 #### Scenario: An agent tries to say yes
 

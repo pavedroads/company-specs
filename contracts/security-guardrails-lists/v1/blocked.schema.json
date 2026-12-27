@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pavedroads.dev/schemas/guardrails-lists/v1/blocked.schema.json",
+  "$id": "https://pavedroads.dev/schemas/security-guardrails-lists/v1/blocked.schema.json",
   "title": "Blocked images",
   "description": "Images that start nowhere, and that nothing may stand on: security-guardrails/blocked.yaml. One digest and one run record on a line, no reason.",
   "type": "array",

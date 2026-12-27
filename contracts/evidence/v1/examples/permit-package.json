@@ -2,7 +2,7 @@
   "_type": "https://in-toto.io/Statement/v1",
   "subject": [
     {
-      "name": "ghcr.io/pavedroads/clusters",
+      "name": "ghcr.io/pavedroads/platform-clusters",
       "digest": {
         "sha256": "e07c5a1fb3d2946880775f1c2e3d4b5a69788796a5b4c3d2e1f0011223344556"
       }

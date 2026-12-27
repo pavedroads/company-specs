@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pavedroads.dev/schemas/archetypes-lists/v1/versions.schema.json",
+  "$id": "https://pavedroads.dev/schemas/platform-archetypes-lists/v1/versions.schema.json",
   "title": "Versions of the types",
   "description": "Which version of each type goes with which version of the shared build: platform-archetypes/versions.yaml.",
   "type": "object",
