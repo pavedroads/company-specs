@@ -40,40 +40,40 @@
       <mxGeometry x="268" y="4" width="110" height="30" as="geometry" />
      </mxCell>
     </UserObject>
-    <mxCell id="org" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;" vertex="1" parent="contracts">
+    <mxCell id="company-org" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;" vertex="1" parent="contracts">
      <mxGeometry x="14" y="85.5" width="1056" height="38" as="geometry" />
     </mxCell>
-    <mxCell id="org-name" value="In &lt;font face=&quot;Courier New&quot; style=&quot;font-size:16.56px&quot;&gt;company-org&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=18;fontColor=#4B3785;fontStyle=1;" vertex="1" parent="org">
+    <mxCell id="company-org-name" value="In &lt;font face=&quot;Courier New&quot; style=&quot;font-size:16.56px&quot;&gt;company-org&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=18;fontColor=#4B3785;fontStyle=1;" vertex="1" parent="company-org">
      <mxGeometry x="14" y="5" width="244" height="28" as="geometry" />
     </mxCell>
-    <UserObject label="team-file" link="https://github.com/pavedroads/company-specs/tree/main/contracts/team-file" id="org-team-file">
-     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="org">
+    <UserObject label="team-file" link="https://github.com/pavedroads/company-specs/tree/main/contracts/team-file" id="company-org-team-file">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="company-org">
       <mxGeometry x="268" y="4" width="120" height="30" as="geometry" />
      </mxCell>
     </UserObject>
-    <UserObject label="company-org-lists" link="https://github.com/pavedroads/company-specs/tree/main/contracts/company-org-lists" id="org-company-org-lists">
-     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="org">
+    <UserObject label="company-org-lists" link="https://github.com/pavedroads/company-specs/tree/main/contracts/company-org-lists" id="company-org-lists">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="company-org">
       <mxGeometry x="398" y="4" width="201" height="30" as="geometry" />
      </mxCell>
     </UserObject>
-    <mxCell id="guardrails" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;" vertex="1" parent="contracts">
+    <mxCell id="security-guardrails" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#F2EEFB;strokeColor=#B0A0DC;strokeWidth=2;" vertex="1" parent="contracts">
      <mxGeometry x="14" y="128" width="1056" height="38" as="geometry" />
     </mxCell>
-    <mxCell id="guardrails-name" value="In &lt;font face=&quot;Courier New&quot; style=&quot;font-size:16.56px&quot;&gt;security-guardrails&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=18;fontColor=#4B3785;fontStyle=1;" vertex="1" parent="guardrails">
+    <mxCell id="security-guardrails-name" value="In &lt;font face=&quot;Courier New&quot; style=&quot;font-size:16.56px&quot;&gt;security-guardrails&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=18;fontColor=#4B3785;fontStyle=1;" vertex="1" parent="security-guardrails">
      <mxGeometry x="14" y="5" width="244" height="28" as="geometry" />
     </mxCell>
-    <UserObject label="rule-card" link="https://github.com/pavedroads/company-specs/tree/main/contracts/rule-card" id="guardrails-rule-card">
-     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="guardrails">
+    <UserObject label="rule-card" link="https://github.com/pavedroads/company-specs/tree/main/contracts/rule-card" id="security-guardrails-rule-card">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="security-guardrails">
       <mxGeometry x="268" y="4" width="120" height="30" as="geometry" />
      </mxCell>
     </UserObject>
-    <UserObject label="partner-and-exception" link="https://github.com/pavedroads/company-specs/tree/main/contracts/partner-and-exception" id="guardrails-partner-and-exception">
-     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="guardrails">
+    <UserObject label="partner-and-exception" link="https://github.com/pavedroads/company-specs/tree/main/contracts/partner-and-exception" id="security-guardrails-partner-and-exception">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="security-guardrails">
       <mxGeometry x="398" y="4" width="242" height="30" as="geometry" />
      </mxCell>
     </UserObject>
-    <UserObject label="security-guardrails-lists" link="https://github.com/pavedroads/company-specs/tree/main/contracts/security-guardrails-lists" id="guardrails-security-guardrails-lists">
-     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="guardrails">
+    <UserObject label="security-guardrails-lists" link="https://github.com/pavedroads/company-specs/tree/main/contracts/security-guardrails-lists" id="security-guardrails-lists">
+     <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="security-guardrails">
       <mxGeometry x="650" y="4" width="283" height="30" as="geometry" />
      </mxCell>
     </UserObject>
@@ -88,7 +88,7 @@
       <mxGeometry x="268" y="4" width="161" height="30" as="geometry" />
      </mxCell>
     </UserObject>
-    <UserObject label="platform-archetypes-lists" link="https://github.com/pavedroads/company-specs/tree/main/contracts/platform-archetypes-lists" id="platform-platform-archetypes-lists">
+    <UserObject label="platform-archetypes-lists" link="https://github.com/pavedroads/company-specs/tree/main/contracts/platform-archetypes-lists" id="platform-archetypes-lists">
      <mxCell style="rounded=1;absoluteArcSize=1;arcSize=30;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;fontFamily=Courier New;fontSize=17;fontStyle=1;fontColor=#172235;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="platform">
       <mxGeometry x="439" y="4" width="283" height="30" as="geometry" />
      </mxCell>
@@ -173,7 +173,7 @@
       <mxGeometry x="494" y="692" width="212" height="84" as="geometry" />
      </mxCell>
     </UserObject>
-    <UserObject label="&lt;b style=&quot;font-size:21px;color:#6B4A00&quot;&gt;The handbook&lt;/b&gt;&lt;br&gt;makes pages from both" link="https://github.com/pavedroads/company-handbook/tree/main/site" id="handbook">
+    <UserObject label="&lt;b style=&quot;font-size:21px;color:#6B4A00&quot;&gt;The handbook&lt;/b&gt;&lt;br&gt;makes pages from both" link="https://github.com/pavedroads/company-handbook/tree/main/site" id="company-handbook">
      <mxCell style="rounded=1;absoluteArcSize=1;arcSize=14;html=1;whiteSpace=wrap;fillColor=#FFF5DB;strokeColor=#D9B24A;strokeWidth=2;align=left;verticalAlign=middle;spacing=10;spacingLeft=4;spacingRight=0;fontFamily=Helvetica;fontSize=17;fontColor=#6A5522;fontStyle=0;" vertex="1" parent="1">
       <mxGeometry x="721" y="692" width="212" height="84" as="geometry" />
      </mxCell>
@@ -208,12 +208,12 @@
       <mxPoint x="0" y="0" as="offset" />
      </mxGeometry>
     </mxCell>
-    <mxCell id="handbook-to-api" value="reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.278302;exitY=0;exitDx=0;exitDy=0;entryX=0.705882;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="handbook" target="api">
+    <mxCell id="company-handbook-to-api" value="reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.278302;exitY=0;exitDx=0;exitDy=0;entryX=0.705882;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="company-handbook" target="api">
      <mxGeometry relative="1" as="geometry" x="-0.16" y="0">
       <mxPoint x="0" y="0" as="offset" />
      </mxGeometry>
     </mxCell>
-    <mxCell id="handbook-to-contracts" value="reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.820755;exitY=0;exitDx=0;exitDy=0;entryX=0.77214;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="handbook" target="contracts">
+    <mxCell id="company-handbook-to-contracts" value="reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=14;orthogonalLoop=1;jettySize=auto;html=1;jumpStyle=arc;jumpSize=12;strokeColor=#5B6B80;strokeWidth=2.5;endArrow=block;endFill=1;endSize=6;startArrow=none;startFill=1;startSize=6;exitX=0.820755;exitY=0;exitDx=0;exitDy=0;entryX=0.77214;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=17;fontStyle=1;fontColor=#4A5868;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="company-handbook" target="contracts">
      <mxGeometry relative="1" as="geometry" x="-0.668" y="0">
       <mxPoint x="0" y="0" as="offset" />
      </mxGeometry>
