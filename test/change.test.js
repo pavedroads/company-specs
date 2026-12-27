@@ -67,7 +67,7 @@ test('refunds is retired', () => {
 })
 
 test('Pave retires refunds: the line in company-org changes, and the last file still stands in its repository', () => {
-  const k = story(), line = /** @type {const} */ ([O, 'refunds: checkout', 'refunds: {team: checkout, retired: 2027-03-10}'])
+  const k = story(), line = /** @type {const} */ ([O, 'product-api-refunds: checkout', 'product-api-refunds: {team: checkout, retired: 2027-03-10}'])
   assert.ok(k.change([...line]).problems.includes(`${M} line 12: There is no app refunds. Is it planned? Make it first with pave app create refunds, or take this out until it is there.`), 'not while merchant-app still calls it')
   k.change([M, '    calls: [payments, refunds, payouts, partner', '    calls: [payments, payouts, partner'], [M, '    calls: [payments, refunds, payouts]', '    calls: [payments, payouts]'])
   k.change(['platform-deployments/apps/refunds/development.yaml', null, null], ['platform-deployments/apps/refunds/staging.yaml', null, null], ['platform-deployments/apps/refunds/production.yaml', null, null])

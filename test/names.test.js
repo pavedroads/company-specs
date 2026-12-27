@@ -103,9 +103,9 @@ describe('A line that just goes', () => {
   test('is refused in the new form too, and nobody goes back to the old one', () => {
     const files = main(apps, apps)
     assert.deepEqual(inOrg(files, orgWith(app => (app === 'payments' ? undefined : now(app)))).problems, ['company-org/repositories.yaml line 1: The line of product-api-payments is gone. A repository is retired, never forgotten: product-api-payments: {team: checkout, retired: the day}.'])
-    for (const line of ['payments: checkout', `${old('payments')}: checkout`, 'product-web-payments: checkout']) {
-      const { problems } = inOrg(files, orgWith(app => (app === 'payments' ? line : now(app))))
-      assert.equal(problems.at(-1)?.replace(/line \d+/, 'line'), 'company-org/repositories.yaml line: product-api-payments keeps its name for good. Bring its line back.', line)
+    for (const name of ['payments', old('payments'), 'product-web-payments']) {
+      const { problems } = inOrg(files, orgWith(app => (app === 'payments' ? `${name}: checkout` : now(app))))
+      assert.equal(problems.at(-1)?.replace(/line \d+/, 'line'), 'company-org/repositories.yaml line: product-api-payments keeps its name for good. Bring its line back.', name)
     }
   })
 })
@@ -167,7 +167,7 @@ describe('the name of before', () => {
   test('is never given again, also when the app has ended', () => {
     const ended = { ...files, [list]: files[list].replace(now('practice-letters'), 'product-api-practice-letters: {team: checkout, retired: 2027-03-01}') }
     delete ended['product-api-practice-letters/app.yaml']
-    for (const again of ['practice-letters: merchants', `${old('practice-letters')}: merchants`, 'product-web-practice-letters: merchants']) assert.match(inOrg(ended, `${ended[list]}${again}\n`).problems.join('\n'), /: there is an app practice-letters already, in product-api-practice-letters\. A name is given once, whatever the type\.$/, again)
+    for (const again of ['practice-letters', old('practice-letters'), 'product-web-practice-letters']) assert.match(inOrg(ended, `${ended[list]}${again}: merchants\n`).problems.join('\n'), /: there is an app practice-letters already, in product-api-practice-letters\. A name is given once, whatever the type\.$/, again)
   })
 })
 
