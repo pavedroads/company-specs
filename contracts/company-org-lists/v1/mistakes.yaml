@@ -67,8 +67,8 @@
   to: "security-scanning-results: security\nproduct-job-statements: {team: settlement, retired: 2027-03-01}"
 - what: "fine: what strangers must not read"
   file: company-org/repositories.yaml
-  from: "scanning-results: security"
-  to: "scanning-results: {team: security, visibility: private}"
+  from: "security-scanning-results: security"
+  to: "security-scanning-results: {team: security, visibility: private}"
 - what: A private app
   file: company-org/repositories.yaml
   from: "product-api-refunds: checkout"

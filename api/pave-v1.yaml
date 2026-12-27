@@ -843,14 +843,14 @@ paths:
     post:
       operationId: sayYes
       tags: [records]
-      summary: Where do I say yes? Pave never takes a yes itself. It names the page of the approval machine.
+      summary: Where do I say yes? Pave never takes a yes itself. It names the approval page.
       x-command: pave approve R-1077
       x-who: [person]
       parameters: [{$ref: '#/components/parameters/Key'}]
       responses:
         '200':
           description: The page. The approval machine asks there for a passkey, for exactly this ask.
-          content: {application/json: {schema: {$ref: '#/components/schemas/PageOfYes'}, examples: {R-1077: {x-when: {record: R-1077}, value: {page: 'http://approve.pavedroads.localhost:7080/requests/R-1077'}}, R-1090: {x-when: {record: R-1090}, value: {page: 'http://approve.pavedroads.localhost:7080/requests/R-1090'}}, R-1094: {x-when: {record: R-1094}, value: {page: 'http://approve.pavedroads.localhost:7080/requests/R-1094'}}}}}
+          content: {application/json: {schema: {$ref: '#/components/schemas/ApprovalPage'}, examples: {R-1077: {x-when: {record: R-1077}, value: {page: 'http://approve.pavedroads.localhost:7080/requests/R-1077'}}, R-1090: {x-when: {record: R-1090}, value: {page: 'http://approve.pavedroads.localhost:7080/requests/R-1090'}}, R-1094: {x-when: {record: R-1094}, value: {page: 'http://approve.pavedroads.localhost:7080/requests/R-1094'}}}}}
         '401': {$ref: '#/components/responses/SignIn'}
         '403':
           description: Not you
@@ -1718,7 +1718,7 @@ components:
         seal: {type: string, pattern: '^[0-9a-f]{16}$', description: The first 16 letters of the digest of the sealed value. Both people compare them.}
         back: {$ref: '#/components/schemas/Record', description: The way back that was started.}
         block: {$ref: '#/components/schemas/Record', description: The image that was stopped.}
-    PageOfYes: {type: object, required: [page], properties: {page: {$ref: '#/components/schemas/Page', description: The page of the approval machine.}}}
+    ApprovalPage: {type: object, required: [page], properties: {page: {$ref: '#/components/schemas/Page', description: The approval page.}}}
     Stored: {type: object, required: [record], properties: {record: {$ref: '#/components/schemas/Record', description: The record.}, state: {enum: [open, done, refused, taken-back, failed, gone-back], description: How it stands now.}}}
     PaperTaken:
       type: object
