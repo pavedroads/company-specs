@@ -206,7 +206,7 @@ export declare const robots: {
     readonly dependabot: 49699333;
     readonly 'web-flow': 19864447;
 };
-/** Was it one of these robots? `account` is what GitHub shows as the user, sender, actor, author or committer. One without a number is nobody. @param {unknown} account @param {(keyof typeof robots)[]} names */
+/** Was it one of these robots? `account` is what GitHub shows as the user, sender or actor. One without a number is nobody. Author and committer of a commit count only together with GitHub's signature: anybody can write any address into a commit. @param {unknown} account @param {(keyof typeof robots)[]} names */
 export declare const isRobot: (account: unknown, ...names: (keyof typeof robots)[]) => boolean;
 /** The one check that a rule on main asks for. Only the App pave-approval can set it. */
 export declare const approvalCheck = "approval";

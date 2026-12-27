@@ -93,8 +93,10 @@ Five of our six Apps write on GitHub, and so do three robots of GitHub's own. Ea
 import { isRobot } from '@pavedroads/specs/words'
 
 isRobot(issue.user, 'security-scanning')       // did our scanner write this issue?
-isRobot(commit.author, 'org-admin', 'pave')    // did one of these two make this commit?
+isRobot(pull.user, 'dependabot', 'pave')       // did one of these two open this pull request?
 ```
+
+The author and the committer of a commit are different. GitHub finds them by the e-mail address in the commit, and anybody can write any address there. So ask for GitHub's signature too: `commit.verification.verified`, with `web-flow` as the committer.
 
 A workflow has to say it without a program: `if: github.event.sender.id == 373334347`. There a test compares the number with `words.js`. People go by their number too. It stands in `accounts.yaml` in [company-org](https://github.com/pavedroads/company-org).
 
