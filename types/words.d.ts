@@ -186,14 +186,28 @@ export declare const namespaces: {
     readonly nonprod: readonly ['kube-system', 'kyverno', 'cert-manager', 'external-secrets', 'openbao', 'cnpg-system', 'data', 'flux-system', 'openriti-data-plane', 'openriti-observability-plane', 'check', 'check-staging', 'outward', 'look-door'];
     readonly production: readonly ['kube-system', 'kyverno', 'cert-manager', 'external-secrets', 'openbao', 'cnpg-system', 'data', 'flux-system', 'openriti-data-plane', 'openriti-observability-plane', 'check', 'outward', 'by-hand', 'look-door'];
 };
-/** Our five Apps. On GitHub each name begins with "pavedroads-". */
+/** Our six Apps, by the number that GitHub gave each one. There each name begins with "pavedroads-". */
 export declare const githubApps: {
     readonly pave: 6385407;
     readonly 'pave-approval': 6385411;
     readonly 'org-admin': 6385413;
     readonly 'org-settings': 6385415;
-    readonly porthos: 6385416;
+    readonly 'security-scanning': 6385416;
+    readonly 'sign-in': 6417790;
 };
+/** The account of each robot that writes on GitHub: five Apps of ours (`sign-in` writes nothing), and three robots of GitHub's own. A name can change, and can go to somebody else. A number can't. */
+export declare const robots: {
+    readonly pave: 373334347;
+    readonly 'pave-approval': 373334378;
+    readonly 'org-admin': 373334461;
+    readonly 'org-settings': 373334532;
+    readonly 'security-scanning': 373334552;
+    readonly 'github-actions': 41898282;
+    readonly dependabot: 49699333;
+    readonly 'web-flow': 19864447;
+};
+/** Was it one of these robots? `account` is what GitHub shows as the user, sender, actor, author or committer. One without a number is nobody. @param {unknown} account @param {(keyof typeof robots)[]} names */
+export declare const isRobot: (account: unknown, ...names: (keyof typeof robots)[]) => boolean;
 /** The one check that a rule on main asks for. Only the App pave-approval can set it. */
 export declare const approvalCheck = "approval";
 /** Our own check, as GitHub shows it. */
@@ -435,7 +449,18 @@ export declare const words: {
         readonly 'pave-approval': 6385411;
         readonly 'org-admin': 6385413;
         readonly 'org-settings': 6385415;
-        readonly porthos: 6385416;
+        readonly 'security-scanning': 6385416;
+        readonly 'sign-in': 6417790;
+    };
+    robots: {
+        readonly pave: 373334347;
+        readonly 'pave-approval': 373334378;
+        readonly 'org-admin': 373334461;
+        readonly 'org-settings': 373334532;
+        readonly 'security-scanning': 373334552;
+        readonly 'github-actions': 41898282;
+        readonly dependabot: 49699333;
+        readonly 'web-flow': 19864447;
     };
     approvalCheck: string;
     ownChecks: {
