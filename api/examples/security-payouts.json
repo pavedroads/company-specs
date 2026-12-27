@@ -1,6 +1,6 @@
 {
   "asOf": "2027-09-14T08:00:00Z",
-  "porthos": {
+  "scanner": {
     "ready": true,
     "version": "v1.3.2",
     "looked": "2027-09-14T05:00:00Z",

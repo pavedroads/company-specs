@@ -20,7 +20,7 @@ Each SHALL have one type and one signer, but for two cases below:
 
 #### Scenario: The wrong signer
 
-- **WHEN** a permit for refunds carries the signature of Porthos
+- **WHEN** a permit for refunds carries the signature of our scanner
 - **THEN** production does not start the image
 
 ### Requirement: It is about one digest, from one signer
@@ -44,12 +44,12 @@ A statement SHALL name what it is about by its digest. Whoever checks it SHALL c
 
 ### Requirement: Ready says who looked, when and by which rules
 
-A `ready` SHALL hold the image, when it was looked at, until when it counts, the versions of the rules, and the exceptions that were used. It SHALL never list an open flaw, because strangers can read it. When two people stand in for Porthos (`security-scanning/ready`), `security-guardrails/approval` signs it, and it SHALL say that nobody looked.
+A `ready` SHALL hold the image, when it was looked at, until when it counts, the versions of the rules, and the exceptions that were used. It SHALL never list an open flaw, because strangers can read it. When two people stand in for the scanner (`security-scanning/ready`), `security-guardrails/approval` signs it, and it SHALL say that nobody looked.
 
 #### Scenario: A stranger reads it
 
 - **WHEN** somebody outside reads the `ready` of payouts
-- **THEN** they learn that Porthos looked and that E-12 was used, but not where payouts is weak
+- **THEN** they learn that the scanner looked and that E-12 was used, but not where payouts is weak
 
 ### Requirement: A permit names the place
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import { appOf, checkChange, checkCompany, checkFile, checkRepository, kindOfPlace } from '../index.js'
 import { namesOf } from '../words.js'
-import { company, linesOf, today, withChange } from './company.js'
+import { company, linesOf, olderName, today, withChange } from './company.js'
 
 const list = 'company-org/repositories.yaml'
 /** Six apps: the team, and the name of the repository. */
@@ -15,8 +15,8 @@ const letters = 'apiVersion: pavedroads.dev/v1\nkind: App\nname: practice-letter
 const own = /** @type {Record<string, string>} */ (Object.fromEntries(apps.map(app => [app, company[`${six[app][1]}/app.yaml`] ?? letters])))
 const ours = Object.fromEntries(Object.entries(company).filter(([file]) => !file.startsWith('product-')))
 
-/** What GitHub calls it until the change is in: app-api-payments. @param {string} app */
-const old = app => six[app][1].replace('product-', 'app-')
+/** What GitHub calls it until the change is in. @param {string} app */
+const old = app => olderName(six[app][1])
 const before = (/** @type {string} */ app) => `${old(app)}: ${six[app][0]}`, now = (/** @type {string} */ app) => `${six[app][1]}: {team: ${six[app][0]}, was: ${old(app)}}`, later = (/** @type {string} */ app) => `${six[app][1]}: ${six[app][0]}`
 /** The list in company-org: our own repositories, and one line for each app. @param {(app: string) => string | undefined} line */
 const orgWith = line => `${company[list].split('\n').filter(text => text && !text.startsWith('product-')).join('\n')}\n${apps.map(line).filter(Boolean).join('\n')}\n`
@@ -53,13 +53,14 @@ describe('today', () => {
   test('one of our own says another word than before: the team in front stays, and nothing of ours has the old name any more', () => {
     const files = calm, at = files[list].split('\n').indexOf('platform-cli: platform') + 1
     assert.deepEqual(inOrg(files, files[list].replace('platform-cli: platform', 'platform-cli: {team: platform, was: platform-old-word}')), none)
-    assert.deepEqual(inOrg(files, files[list].replace('platform-cli: platform', 'platform-cli: {team: platform, was: cli}')), none, 'or it had no team in front')
-    assert.deepEqual(inOrg(files, files[list].replace('company-org: security', 'company-org: {team: security, was: org}')), none, 'also what belongs to all of us')
+    for (const [name, team] of [['platform-cli', 'platform'], ['company-org', 'security']]) {
+      assert.deepEqual(inOrg(files, files[list].replace(`${name}: ${team}`, `${name}: {team: ${team}, was: ${name.replace(/^[a-z]+-/, '')}}`)), none, `or ${name} had nothing in front`)
+    }
     const before = { ...files, [list]: files[list].replace('platform-cli: platform', 'platform-old-word: platform') }
     assert.deepEqual(inOrg(before, files[list].replace('platform-cli: platform', 'platform-cli: {team: platform, was: platform-old-word}')), none, 'the change that says it: the line of before is not gone')
     assert.match(inOrg(before, files[list]).problems.join(), /The line of platform-old-word is gone/, 'and nobody forgets to say it')
     // The place of another one of ours, of an app or of nobody we know: all of them could take what lies there.
-    for (const was of ['platform-clusters', 'platform-images', 'platform-cli', 'security-old-word', 'company-old-word', 'old-word', 'product-api-payments', 'payments', 'team-platform', 'company-org'])
+    for (const was of ['platform-clusters', 'platform-images', 'platform-cli', 'security-old-word', 'company-old-word', 'old-word', 'product-api-payments', old('payments'), 'team-platform', 'company-org'])
       assert.deepEqual(inOrg(files, files[list].replace('platform-cli: platform', `platform-cli: {team: platform, was: ${was}}`)).problems, [`company-org/repositories.yaml line ${at}: platform-cli: was says how this very repository was called before, and nothing else. No other one of ours can have that name now. Leave was out.`], was)
   })
   test('the six files are right under every name that their repository has had', () => {
@@ -87,8 +88,8 @@ test('All six at once', () => {
 })
 
 describe('A line that just goes', () => {
-  const gone = 'company-org/repositories.yaml line 1: The line of app-api-payments is gone. A repository is retired, never forgotten: app-api-payments: {team: checkout, retired: the day}.'
-  const unsaid = (/** @type {string} */ text) => `company-org/repositories.yaml line ${text.split('\n').findIndex(line => line.startsWith('product-api-payments:')) + 1}: product-api-payments: say what it was called before. Write {team: checkout, was: app-api-payments}.`
+  const gone = `company-org/repositories.yaml line 1: The line of ${old('payments')} is gone. A repository is retired, never forgotten: ${old('payments')}: {team: checkout, retired: the day}.`
+  const unsaid = (/** @type {string} */ text) => `company-org/repositories.yaml line ${text.split('\n').findIndex(line => line.startsWith('product-api-payments:')) + 1}: product-api-payments: say what it was called before. Write {team: checkout, was: ${old('payments')}}.`
   test('is refused, once', () => assert.deepEqual(inOrg(main(), orgWith(app => (app === 'payments' ? undefined : before(app)))).problems, [gone]))
   test('is refused when the new one does not name it', () => {
     const text = orgWith(app => (app === 'payments' ? 'product-api-payments: checkout' : before(app)))
@@ -102,7 +103,7 @@ describe('A line that just goes', () => {
   test('is refused in the new form too, and nobody goes back to the old one', () => {
     const files = main(apps, apps)
     assert.deepEqual(inOrg(files, orgWith(app => (app === 'payments' ? undefined : now(app)))).problems, ['company-org/repositories.yaml line 1: The line of product-api-payments is gone. A repository is retired, never forgotten: product-api-payments: {team: checkout, retired: the day}.'])
-    for (const line of ['payments: checkout', 'app-api-payments: checkout', 'product-web-payments: checkout']) {
+    for (const line of ['payments: checkout', `${old('payments')}: checkout`, 'product-web-payments: checkout']) {
       const { problems } = inOrg(files, orgWith(app => (app === 'payments' ? line : now(app))))
       assert.equal(problems.at(-1)?.replace(/line \d+/, 'line'), 'company-org/repositories.yaml line: product-api-payments keeps its name for good. Bring its line back.', line)
     }
@@ -110,12 +111,12 @@ describe('A line that just goes', () => {
 })
 
 describe('An app in the place of another', () => {
-  const evil = 'product-api-evil: {team: merchants, was: payments}', says = 'product-api-evil: was can only say app-api-evil, the name before of the same app. Nobody gets the place of another one.'
+  const evil = `product-api-evil: {team: merchants, was: ${old('payments')}}`, says = `product-api-evil: was can only say ${olderName('product-api-evil')}, the name before of the same app. Nobody gets the place of another one.`
   const messages = (/** @type {Record<string, string>} */ files, /** @type {string} */ text) => inOrg(files, text).problems.map(problem => problem.replace(/^.*? line \d+: /, ''))
   test('beside it', () => assert.deepEqual(messages(main(), `${main()[list]}${evil}\n`), [says]))
-  test('and in place of its line', () => assert.deepEqual(messages(main(), orgWith(app => (app === 'payments' ? evil : before(app)))), [says, 'The line of app-api-payments is gone. A repository is retired, never forgotten: app-api-payments: {team: checkout, retired: the day}.']))
+  test('and in place of its line', () => assert.deepEqual(messages(main(), orgWith(app => (app === 'payments' ? evil : before(app)))), [says, `The line of ${old('payments')} is gone. A repository is retired, never forgotten: ${old('payments')}: {team: checkout, retired: the day}.`]))
   test('under the same name with another type', () => {
-    for (const files of [main(), main(apps, apps)]) assert.match(messages(files, `${files[list]}product-web-payments: merchants\n`).join('\n'), /^product-web-payments: there is an app payments already, in (product|app)-api-payments\. A name is given once, whatever the type\.$/)
+    for (const [files, there] of /** @type {const} */ ([[main(), old('payments')], [main(apps, apps), 'product-api-payments']])) assert.deepEqual(messages(files, `${files[list]}product-web-payments: merchants\n`), [`product-web-payments: there is an app payments already, in ${there}. A name is given once, whatever the type.`])
   })
   test('and none of them reads the other one\'s doors', () => {
     const files = main(apps, apps), other = own.payments.replace('name: payments', 'name: evil')
@@ -129,11 +130,12 @@ describe('A new app without its type', () => {
     for (const files of [calm, main(apps, apps)]) assert.deepEqual(inOrg(files, `${files[list]}loyalty: merchants\n`), { ...none, problems: [`company-org/repositories.yaml line ${files[list].split('\n').length}: ${says}`] })
   })
   test('another word in front is refused', () => {
-    assert.deepEqual(inOrg(calm, `${calm[list]}app-api-loyalty: merchants\n`), { ...none, problems: [`company-org/repositories.yaml line ${calm[list].split('\n').length}: app-api-loyalty: the repository of an app begins with product-. Write product-api-loyalty.`] })
+    const other = olderName('product-api-loyalty')
+    assert.deepEqual(inOrg(calm, `${calm[list]}${other}: merchants\n`), { ...none, problems: [`company-org/repositories.yaml line ${calm[list].split('\n').length}: ${other}: the repository of an app begins with product-. Write product-api-loyalty.`] })
   })
   test('is right with it', () => assert.deepEqual(inOrg(calm, `${calm[list]}product-api-loyalty: merchants\n`), none))
   test('and it never had another name', () => {
-    for (const files of [calm, { ...calm, [list]: `${calm[list]}product-api-loyalty: merchants\n` }]) assert.deepEqual(inOrg(files, `${calm[list]}product-api-loyalty: {team: merchants, was: app-api-loyalty}\n`).problems.map(problem => problem.replace(/^.*? line \d+: /, '')), ['product-api-loyalty never had another name. Leave was out.'])
+    for (const files of [calm, { ...calm, [list]: `${calm[list]}product-api-loyalty: merchants\n` }]) assert.deepEqual(inOrg(files, `${calm[list]}product-api-loyalty: {team: merchants, was: ${olderName('product-api-loyalty')}}\n`).problems.map(problem => problem.replace(/^.*? line \d+: /, '')), ['product-api-loyalty never had another name. Leave was out.'])
   })
 })
 
@@ -156,26 +158,27 @@ describe('the name of before', () => {
   })
   test('does not come back, and names nobody else', () => {
     assert.deepEqual(inOrg(calm, calm[list].replace(later('payments'), now('payments'))).problems, [`company-org/repositories.yaml line ${line}: product-api-payments never had another name. Leave was out.`])
-    for (const wrong of ['app-api-payment', 'app-web-payments', 'payouts']) assert.deepEqual(inOrg(files, files[list].replace('was: app-api-payments', `was: ${wrong}`)).problems, [`company-org/repositories.yaml line ${line}: product-api-payments: was can only say app-api-payments, the name before of the same app. Nobody gets the place of another one.`])
+    for (const wrong of [olderName('product-api-payment'), olderName('product-web-payments'), old('payouts')]) assert.deepEqual(inOrg(files, files[list].replace(`was: ${old('payments')}`, `was: ${wrong}`)).problems, [`company-org/repositories.yaml line ${line}: product-api-payments: was can only say ${old('payments')}, the name before of the same app. Nobody gets the place of another one.`])
   })
   test('may stay when the app moves to another team, and when it ends', () => {
-    assert.deepEqual(inOrg(files, files[list].replace(now('practice-letters'), 'product-api-practice-letters: {team: merchants, was: app-api-practice-letters}')).problems, [])
-    assert.deepEqual(inOrg(files, files[list].replace(now('practice-letters'), 'product-api-practice-letters: {team: checkout, was: app-api-practice-letters, retired: 2027-03-10}')), none)
+    assert.deepEqual(inOrg(files, files[list].replace(now('practice-letters'), `product-api-practice-letters: {team: merchants, was: ${old('practice-letters')}}`)).problems, [])
+    assert.deepEqual(inOrg(files, files[list].replace(now('practice-letters'), `product-api-practice-letters: {team: checkout, was: ${old('practice-letters')}, retired: 2027-03-10}`)), none)
   })
   test('is never given again, also when the app has ended', () => {
     const ended = { ...files, [list]: files[list].replace(now('practice-letters'), 'product-api-practice-letters: {team: checkout, retired: 2027-03-01}') }
     delete ended['product-api-practice-letters/app.yaml']
-    for (const again of ['practice-letters: merchants', 'app-api-practice-letters: merchants', 'product-web-practice-letters: merchants']) assert.match(inOrg(ended, `${ended[list]}${again}\n`).problems.join('\n'), /: there is an app practice-letters already, in product-api-practice-letters\. A name is given once, whatever the type\.$/, again)
+    for (const again of ['practice-letters: merchants', `${old('practice-letters')}: merchants`, 'product-web-practice-letters: merchants']) assert.match(inOrg(ended, `${ended[list]}${again}\n`).problems.join('\n'), /: there is an app practice-letters already, in product-api-practice-letters\. A name is given once, whatever the type\.$/, again)
   })
 })
 
 describe('one repository in place of what main has', () => {
-  const old = own.payments.replace('tier: critical', 'tier: high'), wrong = 'tier: high does not exist. Use critical, standard, low.'
+  const high = own.payments.replace('tier: critical', 'tier: high'), wrong = 'tier: high does not exist. Use critical, standard, low.'
   test('an old problem stays an old one, whichever of its two names the app lies under', () => {
-    for (const [there, here] of [['app-api-payments', 'product-api-payments'], ['product-api-payments', 'app-api-payments'], ['product-api-payments', 'product-api-payments']]) {
-      const { [`${here}/app.yaml`]: _, ...files } = { ...main(apps, there === 'app-api-payments' ? [] : ['payments']), [`${there}/app.yaml`]: old }
-      if (there === here) files[`${there}/app.yaml`] = old
-      const { problems, notes } = said(checkRepository(files, here, { [`${here}/app.yaml`]: old.replace('internal', 'confidential') }, { today }))
+    const first = old('payments'), second = 'product-api-payments'
+    for (const [there, here] of [[first, second], [second, first], [second, second]]) {
+      const { [`${here}/app.yaml`]: _, ...files } = { ...main(apps, there === first ? [] : ['payments']), [`${there}/app.yaml`]: high }
+      if (there === here) files[`${there}/app.yaml`] = high
+      const { problems, notes } = said(checkRepository(files, here, { [`${here}/app.yaml`]: high.replace('internal', 'confidential') }, { today }))
       assert.deepEqual(problems, [], `${there}, ${here}`)
       assert.deepEqual(notes.filter(note => note.includes(wrong)), [`${here}/app.yaml line 6: This was wrong before, so it holds nothing up: ${wrong}`], `${there}, ${here}`)
     }
@@ -191,7 +194,7 @@ describe('one repository in place of what main has', () => {
   })
   test('two files for one app are one too many', () => {
     const files = main(apps, apps)
-    for (const second of ['payments', 'app-api-payments', 'product-web-payments']) {
+    for (const second of ['payments', old('payments'), 'product-web-payments']) {
       const { problems } = said(checkChange(files, { ...files, [`${second}/app.yaml`]: own.payments }, { today }))
       assert.ok(problems.some(problem => /lives in (product-api-payments|one repository)/.test(problem)), problems.join('\n'))
     }

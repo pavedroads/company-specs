@@ -58,12 +58,12 @@ export declare const noSecondPerson = "no second person";
 export declare const tools: readonly ['platform-agents', 'platform-archetypes', 'platform-cli', 'platform-clusters', 'platform-workflows', 'security-guardrails', 'security-scanning'];
 /** No versions here, main is the truth. Shared file: repository.yml. Every repository team-NAME belongs to them too. */
 export declare const plain: readonly ['.github', 'company-handbook', 'company-org', 'company-specs', 'platform-deployments', 'platform-images', 'security-scanning-results'];
-/** What our repositories hold, in one word, and three things of ours with a name of their own: `pave` lives in platform-cli, `golden-paths` in platform-archetypes, and `porthos`, our scanner, in security-scanning. No app is called so. Some of these names are images in our own store, and nobody should take one thing for the other. */
+/** What our repositories hold, in one word, and two things of ours: `pave` lives in platform-cli, and our `scanner` in security-scanning. No app is called so. Some of these names are images in our own store, and nobody should take one thing for the other. */
 export declare const ourThings: readonly string[];
 /** Which shared file a repository has to call follows from its name alone. @param {string} repository @returns {'tool.yml' | 'repository.yml' | 'app.yml'} */
 export declare function sharedFileOf(repository: string): 'tool.yml' | 'repository.yml' | 'app.yml';
 /** Programs of ours whose image is called like none of `ourThings`: `images:` in the tool.yaml of platform-cli and platform-clusters, and those of security-guardrails and security-scanning. Our own store keeps the image of an app under the app's name, so an app called `people` would lie in the place of our sign-in. */
-export declare const programs: readonly ['agents-place', 'blocked', 'by-hand', 'last-check-test', 'letterbox', 'look', 'look-door', 'outward', 'pave-approval', 'people', 'portal', 'porthos-test', 'staff-door'];
+export declare const programs: readonly ['agents-place', 'approval', 'blocked', 'by-hand', 'last-check-test', 'letterbox', 'look', 'look-door', 'outward', 'people', 'portal', 'scanner-test', 'staff-door'];
 /** No app, component or resource can be called like one of these words. `constructor`: JavaScript finds it in every map, although nobody wrote it there. `k3s`: the clusters take a pass with this name for their own. */
 export declare const takenWords: readonly string[];
 /** OpenRiti's own objects end like this, so no component or resource can. */
@@ -111,7 +111,7 @@ export declare const stores: {
 export declare const addressOf: (name: string, at?: string) => string;
 /** http://refunds.staging.pavedroads.localhost:7080 @param {string} app @param {string} environment @param {string} [at] */
 export declare const appAddress: (app: string, environment: string, at?: string) => string;
-/** The page for a yes: of a run record, or of a pull request. @param {string} recordOrRepository @param {number} [number] @param {string} [at] */
+/** The approval page: of a run record, or of a pull request. @param {string} recordOrRepository @param {number} [number] @param {string} [at] */
 export declare const requestPage: (recordOrRepository: string, number?: number, at?: string) => string;
 /** Our name on the internet. The types of signed statements and the `$id` of each schema begin with it, for good: nobody has to open them. */
 export declare const site = "https://pavedroads.dev";
@@ -138,7 +138,7 @@ export declare const signIn: {
             readonly minutes: 10;
         };
         readonly approval: {
-            readonly audience: readonly ['pave-approval'];
+            readonly audience: readonly ['approval'];
             readonly minutes: 10;
         };
         readonly portal: {
@@ -188,8 +188,8 @@ export declare const namespaces: {
 };
 /** Our six Apps, by the number that GitHub gave each one. There each name begins with "pavedroads-". */
 export declare const githubApps: {
-    readonly pave: 6385407;
-    readonly 'pave-approval': 6385411;
+    readonly platform: 6385407;
+    readonly approval: 6385411;
     readonly 'org-admin': 6385413;
     readonly 'org-settings': 6385415;
     readonly 'security-scanning': 6385416;
@@ -197,8 +197,8 @@ export declare const githubApps: {
 };
 /** The account of each robot that writes on GitHub: five Apps of ours (`sign-in` writes nothing), and three robots of GitHub's own. A name can change, and can go to somebody else. A number can't. */
 export declare const robots: {
-    readonly pave: 373334347;
-    readonly 'pave-approval': 373334378;
+    readonly platform: 373334347;
+    readonly approval: 373334378;
     readonly 'org-admin': 373334461;
     readonly 'org-settings': 373334532;
     readonly 'security-scanning': 373334552;
@@ -208,7 +208,7 @@ export declare const robots: {
 };
 /** Was it one of these robots? `account` is what GitHub shows as the user, sender or actor. One without a number is nobody. Author and committer of a commit count only together with GitHub's signature: anybody can write any address into a commit. @param {unknown} account @param {(keyof typeof robots)[]} names */
 export declare const isRobot: (account: unknown, ...names: (keyof typeof robots)[]) => boolean;
-/** The one check that a rule on main asks for. Only the App pave-approval can set it. */
+/** The one check that a rule on main asks for. Only the App `approval` can set it. */
 export declare const approvalCheck = "approval";
 /** Our own check, as GitHub shows it. */
 export declare const ownChecks: {
@@ -371,7 +371,7 @@ export declare const words: {
     tools: readonly ["platform-agents", "platform-archetypes", "platform-cli", "platform-clusters", "platform-workflows", "security-guardrails", "security-scanning"];
     plain: readonly [".github", "company-handbook", "company-org", "company-specs", "platform-deployments", "platform-images", "security-scanning-results"];
     ourThings: readonly string[];
-    programs: readonly ["agents-place", "blocked", "by-hand", "last-check-test", "letterbox", "look", "look-door", "outward", "pave-approval", "people", "portal", "porthos-test", "staff-door"];
+    programs: readonly ["agents-place", "approval", "blocked", "by-hand", "last-check-test", "letterbox", "look", "look-door", "outward", "people", "portal", "scanner-test", "staff-door"];
     takenWords: readonly string[];
     takenEndings: readonly ["-next", "-rw", "-ro", "-r"];
     address: string;
@@ -400,7 +400,7 @@ export declare const words: {
                 readonly minutes: 10;
             };
             readonly approval: {
-                readonly audience: readonly ['pave-approval'];
+                readonly audience: readonly ['approval'];
                 readonly minutes: 10;
             };
             readonly portal: {
@@ -445,16 +445,16 @@ export declare const words: {
         readonly production: readonly ['kube-system', 'kyverno', 'cert-manager', 'external-secrets', 'openbao', 'cnpg-system', 'data', 'flux-system', 'openriti-data-plane', 'openriti-observability-plane', 'check', 'outward', 'by-hand', 'look-door'];
     };
     githubApps: {
-        readonly pave: 6385407;
-        readonly 'pave-approval': 6385411;
+        readonly platform: 6385407;
+        readonly approval: 6385411;
         readonly 'org-admin': 6385413;
         readonly 'org-settings': 6385415;
         readonly 'security-scanning': 6385416;
         readonly 'sign-in': 6417790;
     };
     robots: {
-        readonly pave: 373334347;
-        readonly 'pave-approval': 373334378;
+        readonly platform: 373334347;
+        readonly approval: 373334378;
         readonly 'org-admin': 373334461;
         readonly 'org-settings': 373334532;
         readonly 'security-scanning': 373334552;

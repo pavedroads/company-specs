@@ -51,7 +51,7 @@ describe('ready says who looked, when and by which rules', () => {
     assert.deepEqual(wrongWith(with_('ready-nobody-looked', { approvedBy: ['sofia-marques'] }), { statement: 'ready', digest }), ['approvedBy: the names of two people, one of them from Security.'])
     const alone = example('ready-nobody-looked')
     delete alone.predicate.approvedBy
-    assert.deepEqual(wrongWith(alone, { statement: 'ready', digest }), ['approvedBy is missing. When nobody looked, two people stand in for Porthos.'])
+    assert.deepEqual(wrongWith(alone, { statement: 'ready', digest }), ['approvedBy is missing. When nobody looked, two people stand in for the scanner.'])
   })
 })
 

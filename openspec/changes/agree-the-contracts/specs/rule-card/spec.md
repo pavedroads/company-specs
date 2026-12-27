@@ -32,7 +32,7 @@ Every rule SHALL have the file `security-guardrails/rules/sec-NN.yaml` with `api
 
 ### Requirement: It says where it is checked
 
-`checked` SHALL name one or more of six places: `pull-request`, `staging` (Porthos looks while it runs there), `release` (at the ask and at the yes), `start`, `while-it-runs`, `every-day`. The same card SHALL count in each of them.
+`checked` SHALL name one or more of six places: `pull-request`, `staging` (our scanner looks while it runs there), `release` (at the ask and at the yes), `start`, `while-it-runs`, `every-day`. The same card SHALL count in each of them.
 
 #### Scenario: Sometimes
 

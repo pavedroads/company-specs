@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pavedroads.dev/schemas/org-lists/v1/rota.schema.json",
+  "$id": "https://pavedroads.dev/schemas/company-org-lists/v1/rota.schema.json",
   "title": "Rota",
   "description": "Who is on call for the whole company, from that Monday on: company-org/rota.yaml.",
   "type": "object",
