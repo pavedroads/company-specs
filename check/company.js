@@ -28,7 +28,7 @@ const places = [
   ['versions', /^platform-archetypes\/versions\.ya?ml$/],
   ['Agent', /^platform-agents\/([^/]+)\/agent\.ya?ml$/],
   ['Image', /^platform-images\/([^/]+)\.ya?ml$/],
-  // Our practice apps have no repository of their own. They lie beside the starter code, and their cells in platform-deployments like all others.
+  // The practice apps beside the starter code have no repository of their own.
   ['App', /^(?:platform-archetypes\/practice\/(?=practice-))?([^/]+)\/app\.ya?ml$/],
   ['stand-in', /^([^/]+)\/tests\/stand-ins\/([^/]+)\.json$/],
   ['Request', /^(?:[^/]+\/)?pave-request\.json$/]
