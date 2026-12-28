@@ -47,6 +47,4 @@ Thirteen repositories have a specification of their own. What several of them sh
 ## Not tried yet
 
 - Reading from a real clone on GitHub, in an empty home folder and in a workflow.
-- The clusters' checker with our own statement types. It reads GitHub's (tried).
 - Dependabot moving a package that has a commit and no version. If it does not, Pave's clock has to.
-- Hints made from a schema. Today they are written by hand.
