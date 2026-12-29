@@ -1,13 +1,13 @@
 // The one check for every kind of file. The command, the shared check of a pull request and Pave use it. The approval machine and our scanner take only words.js.
 import { contractOf } from './pages.js'
 import { checkApp, checkBothSides, checkStandIn } from './app.js'
-import { Company, checkBegin, isSameFile, kindOfPlace, kindsIn } from './company.js'
+import { Company, checkBegin, kindOfPlace, kindsIn } from './company.js'
 import { tell } from './hints.js'
 import { has, mapOf, under } from './maps.js'
 import { checkAgent, checkCell, checkException, checkImage, checkList, checkPartner, checkPath, checkRule, checkTeam } from './others.js'
 import { checkRecord } from './record.js'
 import { checkSchema } from './schema.js'
-import { appOf, kinds, namesOf, sharedFileOf } from '../words.js'
+import { kinds, sharedFileOf } from '../words.js'
 
 /** @typedef {import('./company.js').Files} Files */
 /** @typedef {import('./company.js').Known} Known */
@@ -107,12 +107,11 @@ export function checkChange(before, after, { today = now() } = {}) {
 }
 
 /**
- * One repository as somebody wants to have it, against all others as they are on main. Of the same app nothing else may lie beside it:
- * for a minute main still has it under the name of before, or already under the new one.
+ * One repository as somebody wants to have it, against all others as they are on main.
  * @param {Files} main @param {string} repository @param {Files} files  what lies in it now, each file as repository and path @param {Options} [options] @returns {Answer}
  */
 export function checkRepository(main, repository, files, options) {
-  const app = appOf(repository), others = Object.entries(main).filter(([file]) => { const [home] = file.split('/'); return home !== repository && !(app && appOf(home) === app) })
+  const others = Object.entries(main).filter(([file]) => !file.startsWith(`${repository}/`))
   return checkChange(main, { ...Object.fromEntries(others), ...files }, options)
 }
 
@@ -126,7 +125,7 @@ const isSecondHalf = ({ file, place }, before, after, fresh) => place === '["own
 function standing(old, fresh) {
   const left = [...old], found = /** @type {Set<Said>} */ (new Set())
   for (const place of [true, false]) for (const remark of fresh) {
-    const i = found.has(remark) ? -1 : left.findIndex(one => one.message === remark.message && isSameFile(one.file, remark.file) && (!place || one.place === remark.place))
+    const i = found.has(remark) ? -1 : left.findIndex(one => one.message === remark.message && one.file === remark.file && (!place || one.place === remark.place))
     if (i >= 0) { left.splice(i, 1); found.add(remark) }
   }
   return found
@@ -153,22 +152,19 @@ function forGood(before, after) {
 }
 
 /**
- * The lines of the apps in company-org, before and after. None just goes: a name that led to an app is never free again. A repository gets another name only when the front
- * changes and the type and the app stay. Then `was` says how GitHub calls it until that minute, and goes with the next change. @param {Company} old @param {Company} fresh @returns {Said[]}
+ * The lines of the apps in company-org, before and after. None just goes: a name that led to an app is never free again. The repository of an app keeps its name for good.
+ * @param {Company} old @param {Company} fresh @returns {Said[]}
  */
 function linesOfApps(old, fresh) {
   const [list, before] = [fresh, old].map(company => [...company.all('repositories').values()][0]), problems = /** @type {Said[]} */ ([])
   if (!list || list.broken || !before || before.broken) return []      // a list that nobody could read tells us nothing about what is new
   const say = (/** @type {string[]} */ at, /** @type {string} */ message) => problems.push({ file: list.file, line: list.line(at), message, page: contractOf('repositories') })
-  for (const [app, { repository, team, was }] of old.apps) {
-    const now = fresh.apps.get(app), [name, ...older] = namesOf(now?.repository ?? '')
+  for (const [app, { repository, team }] of old.apps) {
+    const now = fresh.apps.get(app)
     if (!now && Object.entries(list.data).some(([ours, line]) => sharedFileOf(ours) !== 'app.yml' && mapOf(line).was === repository)) continue      // one of our own, and its line goes on under another word
     if (!now) say([], tell`The line of ${repository} is gone. A repository is retired, never forgotten: ${repository}: {team: ${team}, retired: the day}.`)
-    else if (now.repository !== repository && (now.repository !== name || !older.includes(repository))) say([now.repository], tell`${repository} keeps its name for good. Bring its line back.`)
-    else if (now.repository !== repository && now.was !== repository) say([now.repository], tell`${now.repository}: say what it was called before. Write {team: ${now.team}, was: ${repository}}.`)
-    else if (now.repository === repository && was === undefined && now.was !== undefined) say([repository, 'was'], tell`${repository} never had another name. Leave was out.`)
+    else if (now.repository !== repository) say([now.repository], tell`${repository} keeps its name for good. Bring its line back.`)
   }
-  for (const [app, { repository, was }] of fresh.apps) if (!old.apps.has(app) && namesOf(repository).slice(1).includes(was ?? '')) say([repository, 'was'], tell`${repository} never had another name. Leave was out.`)
   return problems
 }
 

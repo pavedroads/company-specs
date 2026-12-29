@@ -71,7 +71,7 @@ A name (lower case, digits, hyphens, at most 20) and a type SHALL never change. 
 
 ### Requirement: An app has one name, and its repository is called after it
 
-The repository of an app SHALL be called `product-<type>-<app>`, such as `product-api-payments`. The type is what the app was made as, and it never changes. Everything else SHALL use the one name of the app: its file, addresses, versions, `calls` and `openTo`. At most 20 letters are for that name, not for the repository. Each name that the repository had before SHALL be understood too, because images and signatures from then carry it.
+The repository of an app SHALL be called `product-<type>-<app>`, such as `product-api-payments`. The type is what the app was made as, and it never changes. Everything else SHALL use the one name of the app: its file, addresses, versions, `calls` and `openTo`. At most 20 letters are for that name, not for the repository.
 
 #### Scenario: The file in product-api-payments says payments
 
@@ -83,19 +83,14 @@ The repository of an app SHALL be called `product-<type>-<app>`, such as `produc
 - **WHEN** Leila writes `calls: [product-api-payments]`
 - **THEN** the check refuses: "There is no app product-api-payments. Did you mean payments?"
 
-#### Scenario: An image from before
-
-- **WHEN** a program asks under which names something of `product-api-payments` can stand
-- **THEN** the answers are product-api-payments and each name that it had before, the newest first
-
 ### Requirement: Nothing of ours is ever read as an app
 
 No app SHALL be called like a word, a repository or a program of ours, or begin with `company-`, `platform-`, `security-`, `product-`, `team-` or `app-`. A repository that names one of them behind its type SHALL lead to no app. Our own store keeps the image of an app under the app's name, so it would lie in the place of our tool.
 
 #### Scenario: Which app lives here?
 
-- **WHEN** a program asks which app lives in `product-web-merchant-app`, in the repository of payments under a name of before, and in `product-api-pave`
-- **THEN** the answers are merchant-app, payments and nothing, because no app is called like our tool
+- **WHEN** a program asks which app lives in `product-web-merchant-app` and in `product-api-pave`
+- **THEN** the answers are merchant-app and nothing, because no app is called like our tool
 
 ### Requirement: The list in company-org ties an app to its repository
 
@@ -105,11 +100,6 @@ No app SHALL be called like a word, a repository or a program of ours, or begin 
 
 - **WHEN** Merchants writes `loyalty: merchants`
 - **THEN** the check refuses: "loyalty: the repository of an app has product- and its type in front. Write product-api-loyalty, or another type in place of api: web, worker, job, custom."
-
-#### Scenario: Another word in front
-
-- **WHEN** Merchants puts the word in front that we used before
-- **THEN** the check refuses: "the repository of an app begins with product-. Write product-api-loyalty."
 
 #### Scenario: The same name with another type
 
@@ -121,43 +111,19 @@ No app SHALL be called like a word, a repository or a program of ours, or begin 
 - **WHEN** the file of loyalty lies in `product-web-loyalty`, and company-org says `product-api-loyalty: merchants`
 - **THEN** the check refuses: "company-org says loyalty lives in product-api-loyalty, and this repository is called product-web-loyalty. pave app create gives a repository its name."
 
-### Requirement: A repository says what it was called before
+### Requirement: The repository of an app keeps its name for good
 
-The repository of an app gets another name only when the front changes: `{team: checkout, was: its name until now}`. `was` SHALL name the same app with the same type, and may go with the next change. No line SHALL just go: an app is retired. So nobody ever gets a name that led to another app, with its links and its images.
-
-#### Scenario: One app gets its new repository
-
-- **WHEN** the line of practice-letters has a new name and says with `was` the one until now, and its file still lies under that one
-- **THEN** nothing is wrong, and the five others may wait
-
-#### Scenario: All six at once
-
-- **WHEN** one change in company-org gives all six apps their new line
-- **THEN** nothing is wrong, in company-org and in each app, before and after GitHub has the new names
+No line of an app SHALL just go, and none SHALL get another name: an app is retired. `was` SHALL stand only in the line of a repository of our own. So nobody ever gets a name that led to another app, with its links and its images.
 
 #### Scenario: A line that just goes
 
-- **WHEN** `product-api-payments: checkout` takes the place of the line with the name until now
-- **THEN** the check refuses: "product-api-payments: say what it was called before", and writes the line as it has to be
-
-#### Scenario: GitHub has the new name
-
-- **WHEN** the next change takes `was` out of the line
-- **THEN** nothing is wrong, and nobody has to know the name of before
+- **WHEN** `product-web-payments: checkout` takes the place of `product-api-payments: checkout`
+- **THEN** the check refuses: "product-api-payments keeps its name for good. Bring its line back."
 
 #### Scenario: An app in the place of another
 
-- **WHEN** somebody writes `product-api-evil: {team: merchants, was: payments}`
-- **THEN** the check refuses, because `was` can only say a name that the same app had: "Nobody gets the place of another one."
-
-### Requirement: An app is found while its repository gets the new name
-
-company-org writes the new name first, and GitHub has it about a minute later. Until then the app SHALL be found under `was`, and no check SHALL say anything of it.
-
-#### Scenario: The minute before GitHub knows the new name
-
-- **WHEN** somebody asks for a check while GitHub still calls `product-api-payments` by its name until now
-- **THEN** the file of payments is found there, and the check says nothing of it
+- **WHEN** somebody writes `product-api-evil: {team: merchants, was: product-api-payments}`
+- **THEN** the check refuses: "product-api-evil: the repository of an app keeps its name for good. Leave was out."
 
 ### Requirement: The README shows every contract, and who asks for it
 

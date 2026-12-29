@@ -8,7 +8,7 @@ import { apiVersion, kinds, sharedFileOf, withoutFront } from '../words.js'
 /** @typedef {keyof typeof kinds} Kind */
 /** @typedef {'accounts' | 'strong-accounts' | 'guests' | 'rota' | 'repositories' | 'build-versions' | 'blocked' | 'versions' | 'stand-in'} List */
 /** @typedef {Doc & { kind?: Kind | List, name: string, home: boolean, broken: boolean }} Known */
-/** @typedef {{ repository: string, was?: string, team?: string, retired?: string }} Line  what company-org says about one app */
+/** @typedef {{ repository: string, team?: string, retired?: string }} Line  what company-org says about one app */
 
 /** Where each kind lives. The first word is the repository. @type {[Kind | List, RegExp][]} */
 const places = [
@@ -47,18 +47,12 @@ export function kindOfPlace(file) {
   }
 }
 
-/** Are these two one file? The one of an app stays the same when its repository gets another name. @param {string} a @param {string} b */
-export function isSameFile(a, b) {
-  const one = kindOfPlace(a), other = kindOfPlace(b)
-  return a === b || (one !== undefined && one.kind === other?.kind && one.name === other.name)
-}
-
 /** The line of each app in company-org/repositories.yaml, by the name of the app. This is the only list that ties an app to its repository. A second line for one app is refused, so the first one counts. @param {any} list @returns {Map<string, Line>} */
 export function appsOf(list) {
   const apps = new Map()
   for (const [repository, line] of Object.entries(mapOf(list))) {
-    const app = withoutFront(repository), { was, retired } = mapOf(line)
-    if (sharedFileOf(repository) === 'app.yml' && !apps.has(app)) apps.set(app, { repository, was, team: teamOfLine(line), retired })
+    const app = withoutFront(repository), { retired } = mapOf(line)
+    if (sharedFileOf(repository) === 'app.yml' && !apps.has(app)) apps.set(app, { repository, team: teamOfLine(line), retired })
   }
   return apps
 }

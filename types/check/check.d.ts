@@ -32,8 +32,7 @@ export declare function checkFile(file: string, text: string, { today }?: Option
  */
 export declare function checkChange(before: Files, after: Files, { today }?: Options): Answer;
 /**
- * One repository as somebody wants to have it, against all others as they are on main. Of the same app nothing else may lie beside it:
- * for a minute main still has it under the name of before, or already under the new one.
+ * One repository as somebody wants to have it, against all others as they are on main.
  * @param {Files} main @param {string} repository @param {Files} files  what lies in it now, each file as repository and path @param {Options} [options] @returns {Answer}
  */
 export declare function checkRepository(main: Files, repository: string, files: Files, options?: Options): Answer;

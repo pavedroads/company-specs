@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, test } from 'node:test'
-import { addressOf, appAddress, appOf, appRepository, buildHome, checkFile, contractOf, isRobot, isTakenForApps, kindOfPlace, namesOf, pageOf, requestPage, schemas, sharedFileOf, words } from '../index.js'
+import { addressOf, appAddress, appOf, appRepository, checkFile, contractOf, isRobot, isTakenForApps, kindOfPlace, pageOf, requestPage, schemas, sharedFileOf, words } from '../index.js'
 import { company } from './company.js'
 
 const mine = (/** @type {readonly any[]} */ list) => [...list].map(String).sort()
@@ -71,8 +71,6 @@ test("a kind's page is the page of its contract", () => {
 })
 
 describe('repositories', () => {
-  /** Every name that the repository of one app has had, and the first one of our shared build. The old ones go when nothing in production was signed under them any more. */
-  const had = ['product-web-merchant-app', 'app-web-merchant-app', 'merchant-app'], oldBuild = 'workflows'
   test('each repository of ours stands in the list of company-org, and calls the shared file for its kind', () => {
     const list = Object.fromEntries(company['company-org/repositories.yaml'].trim().split('\n').map(line => line.split(': ')))
     for (const name of [...words.tools, ...words.plain]) assert.ok(list[name], `${name} has a team`)
@@ -91,9 +89,6 @@ describe('repositories', () => {
     assert.deepEqual(words.ourThings.filter(name => /^(company|platform|security)-/.test(name)), [])
     for (const name of ['pave', 'cli', 'archetypes', 'platform-cli', 'platform-old-word', 'security-old-word', 'company-old-word', 'clusters', 'scanner', 'scanning', 'security-scanning-results', 'images', 'org', 'specs', 'handbook', 'company-org']) assert.equal(isTakenForApps(name), true, name)
   })
-  test('who signed: the shared build, under the name that its repository had when that version came out', () => {
-    assert.deepEqual(['v1.0.0', 'v1.0.1', 'v1.1.0', 'v1.1.12', 'v1.2.0', 'v1.10.0', 'v2.0.0'].map(buildHome), [oldBuild, oldBuild, oldBuild, oldBuild, 'platform-workflows', 'platform-workflows', 'platform-workflows'])
-  })
   test('which app lives here?', () => {
     assert.deepEqual(['product-web-merchant-app', 'product-api-payments', 'product-api-pave'].map(appOf), ['merchant-app', 'payments', undefined])
   })
@@ -108,15 +103,13 @@ describe('repositories', () => {
     for (const name of ['company-letters', 'platform-letters', 'security-letters']) assert.deepEqual(told(name), [`${name} is taken: only what is ours has such a name.`])
     assert.deepEqual(told('teams-letters'), [])
   })
-  test('An image from before', () => {
-    for (const name of had.slice(0, 2)) assert.deepEqual(namesOf(name), had, name)
-    for (const name of had) assert.equal(appOf(name), 'merchant-app', name)
-    for (const name of namesOf('product-job-statements')) assert.equal(appOf(name), 'statements')
-    for (const name of ['platform-cli', 'team-checkout', 'product-api-pave', had[2]]) assert.deepEqual(namesOf(name), [name], 'it never had another name, or nobody can tell which')
+  test('people and programs say the name of the app or that of its repository, and mean the same one', () => {
+    for (const name of ['merchant-app', 'product-web-merchant-app']) assert.equal(appOf(name), 'merchant-app', name)
+    for (const name of ['app-web-merchant-app', 'product-shop-merchant-app', 'product-web-', 'Merchant-app']) assert.equal(appOf(name), undefined, name)
   })
   test('nothing of ours is an app, and neither is a name that no app can have', () => {
     for (const ours of [...words.tools, ...words.plain, ...words.ourThings, ...words.programs, 'team-checkout', ...words.takenWords]) for (const name of [ours, appRepository('api', ours)]) assert.equal(appOf(name), undefined, name)
-    for (const name of ['', 'app-', 'product-api', 'product-api-', 'app-payments', 'app-service-payments', appRepository('api', had[1]), 'product-api-team-checkout', 'product-api-Payments', 'product-api-payments/x', ' payments', 'payments\n', 'product-api-9', appRepository('api', 'x'.repeat(21))])
+    for (const name of ['', 'app-', 'product-api', 'product-api-', 'app-payments', 'app-service-payments', 'product-api-app-web-merchant-app', 'product-api-team-checkout', 'product-api-Payments', 'product-api-payments/x', ' payments', 'payments\n', 'product-api-9', appRepository('api', 'x'.repeat(21))])
       assert.equal(appOf(name), undefined, JSON.stringify(name))
   })
 })

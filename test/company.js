@@ -10,7 +10,5 @@ export function withChange(files, file, from, to) {
   if (!files[file]?.includes(from)) throw new Error(`${file} does not hold ${JSON.stringify(from)}`)
   return { ...files, [file]: files[file].replace(from, () => to) }
 }
-/** The name of an app's repository right before this one. These names go when nothing in production was signed under them any more. @param {string} repository */
-export const olderName = repository => repository.replace(/^product-/, 'app-')
 /** Answers as people read them: "line 7: ..." */
 export const linesOf = remarks => remarks.map(({ line, message }) => `line ${line}: ${message}`)

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { describe, test } from 'node:test'
 import { gzipSync } from 'node:zlib'
 import { Unreadable, checkChange, checkCompany, companyOnMain } from '../index.js'
-import { company, linesOf, olderName, today, withChange } from './company.js'
+import { company, linesOf, today } from './company.js'
 
 /** One file in a tar, the way GitHub packs it. @param {string} path @param {string} text */
 const packed = (path, text) => {
@@ -39,38 +39,14 @@ test('ledger opened its door a second ago: the check never reads the copy of fiv
   assert.equal(opened['product-api-ledger/app.yaml'], company['product-api-ledger/app.yaml'])
   assert.deepEqual(asked.filter(at => /\/(refs\/heads\/)?main(\/|$)/.test(at)), [], 'no address says main: a copy lies behind each of them')
 })
-describe('The minute before GitHub knows the new name', () => {
-  const list = 'company-org/repositories.yaml', old = olderName('product-api-payments'), refunds = olderName('product-api-refunds')
-  const { 'product-api-payments/app.yaml': text, ...rest } = withChange(company, list, 'product-api-payments: checkout', `product-api-payments: {team: checkout, was: ${old}}`)
-  /** Which repositories somebody asked for, each once. @param {string[]} asked */
-  const repositories = asked => new Set(asked.map(at => /pavedroads\/([^/]+)\//.exec(at)?.[1]))
-  test('the app lies where it lay, and is found there', async () => {
-    const there = { ...rest, [`${old}/app.yaml`]: text }, main = await companyOnMain(gitHub(there))
-    assert.deepEqual(main, there)
-    assert.deepEqual(checkCompany(main, { today }).problems, [], 'and whoever is checked in this minute hears nothing of it')
-  })
-  test('afterwards nobody asks for the old name', async () => {
-    /** @type {string[]} */
-    const asked = []
-    assert.deepEqual(await companyOnMain(gitHub(company, at => void asked.push(at))), company)
-    assert.deepEqual([...repositories(asked)].filter(name => !company[list].match(new RegExp(`^${name}: `, 'm'))), [], 'only for names that stand in the list')
-  })
-  test('GitHub is ahead of company-org: it leads the old name on', async () => {
-    const before = withChange(company, list, 'product-api-payments: checkout', `${old}: checkout`)
-    /** @type {typeof fetch} */
-    const leadsOn = (address, how) => gitHub(before)(String(address).replace(`/pavedroads/${old}/`, '/pavedroads/product-api-payments/'), how)
-    const { [`${old}/app.yaml`]: found, ...others } = await companyOnMain(leadsOn)
-    assert.deepEqual([found, others], [text, { ...rest, [list]: before[list] }])
-  })
-  test('nothing at all is there yet, under neither name', async () => assert.deepEqual(await companyOnMain(gitHub(rest)), rest))
-  test('a name of before that belongs to another app is not asked for', async () => {
-    const files = { ...withChange(company, list, 'product-api-refunds: checkout', `product-api-evil: {team: checkout, was: ${refunds}}`), [`${refunds}/app.yaml`]: company['product-api-refunds/app.yaml'] }
-    assert.equal((await companyOnMain(gitHub(files)))[`${refunds}/app.yaml`], undefined)
-    assert.ok((await companyOnMain(gitHub(withChange(files, list, 'product-api-evil:', 'product-web-refunds:'))))[`${refunds}/app.yaml`], 'and it would be, for the same app')
-  })
-  test('GitHub is busy: the old name is no way round it', async () => {
-    await assert.rejects(companyOnMain(gitHub(company, at => (at.includes('/product-api-payments/') ? new Response('busy', { status: 503 }) : undefined)), [0, 10]), error => error instanceof Unreadable && /pavedroads\/product-api-payments: GitHub answered 503/.test(error.message))
-  })
+test('GitHub is asked for the names in the list, and for no other one', async () => {
+  /** @type {string[]} */
+  const asked = []
+  assert.deepEqual(await companyOnMain(gitHub(company, at => void asked.push(at))), company)
+  assert.deepEqual([...new Set(asked.map(at => /pavedroads\/([^/]+)\//.exec(at)?.[1]))].filter(name => !company['company-org/repositories.yaml'].match(new RegExp(`^${name}: `, 'm'))), [])
+})
+test('GitHub is busy: that is no answer', async () => {
+  await assert.rejects(companyOnMain(gitHub(company, at => (at.includes('/product-api-payments/') ? new Response('busy', { status: 503 }) : undefined)), [0, 10]), error => error instanceof Unreadable && /pavedroads\/product-api-payments: GitHub answered 503/.test(error.message))
 })
 test('company-org names an app whose repository is not there yet', async () => {
   const { 'product-api-ledger/app.yaml': _, ...rest } = company

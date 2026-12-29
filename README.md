@@ -73,17 +73,16 @@ product-api-payments: checkout     # the home of payments
 ```
 
 ```js
-import { appOf, appRepository, namesOf } from '@pavedroads/company-specs/words'
+import { appOf, appRepository } from '@pavedroads/company-specs/words'
 
 appRepository('api', 'payments')    // product-api-payments
 appOf('product-api-payments')       // payments
 appOf('product-api-pave')           // undefined: no app is called like something of ours
-namesOf('product-api-payments')     // the same, then each name that it had before: what was built under those still runs
 ```
 
 Our own repositories say whose they are: `company-specs` belongs to all of us, `platform-cli` to Platform, `security-scanning` to Security. What lives in them can have a name of its own: `platform-cli` holds the command `pave`, and no app can be called `pave` or `cli`.
 
-Never compare a repository's name with an app's name, and never cut the front off yourself. A line that just goes is refused, and so is a `was` that names another app: whoever gets the old name of an app would get its links and its images too.
+Never compare a repository's name with an app's name, and never cut the front off yourself. Both names stay for good: a line that just goes is refused, and so is one that gives an app another repository. Whoever got its name would get its links and its images too.
 
 ## A robot goes by its number
 
