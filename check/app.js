@@ -75,17 +75,12 @@ function checkOwner(doc, company) {
   else if (!company.list('repositories') || doc.file.startsWith('platform-archetypes/')) return // a practice app has no line there
   else if (!line) doc.say(['owner'], tell`company-org does not know ${name}. Use pave app create.`, { follows })
   else if (line.retired) doc.say(['name'], tell`${name} was retired on ${line.retired}, and its name is never given again. Pick another.`)
-  else if (doc.home && !livesIn(line, folderOf(doc))) doc.say(['name'], tell`company-org says ${name} lives in ${line.repository}, and this repository is called ${folderOf(doc)}. pave app create gives a repository its name.`, { follows })
+  else if (doc.home && line.repository !== folderOf(doc)) doc.say(['name'], tell`company-org says ${name} lives in ${line.repository}, and this repository is called ${folderOf(doc)}. pave app create gives a repository its name.`, { follows })
   else if (line.team && !sameTeam(company, line.team, owner)) doc.say(['owner'], tell`company-org says ${name} belongs to ${line.team}. Use pave app move.`, { follows })
 }
 
 /** The repository in which a file lies. @param {Known} doc */
 const folderOf = doc => doc.file.split('/')[0]
-/**
- * May the file of an app lie here? In the repository that company-org names, and where it lay before: company-org writes the new name first, and the repository gets it a minute later.
- * @param {import('./company.js').Line} line @param {string} folder
- */
-const livesIn = (line, folder) => folder === line.repository || folder === line.was
 
 /** A team by its name, or by the name it had before. @param {Company} company @param {string} name */
 export const teamOf = (company, name) => company.one('Team', name) ?? [...company.all('Team').values()].find(team => team.data?.was === name)

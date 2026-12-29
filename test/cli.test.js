@@ -1,11 +1,10 @@
 // The program itself, as a person and a workflow start it.
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { olderName } from './company.js'
 
 const here = new URL('..', import.meta.url).pathname, story = ['--today', '2027-03-10']
 const work = mkdtempSync(join(tmpdir(), 'specs-cli-'))
@@ -33,15 +32,6 @@ test('one repository, compared with main, gets its line, the sentence and the pa
   assert.equal(status, 3)
   assert.match(run(args, { GITHUB_ACTIONS: 'true' }).stdout, /^::error file=app\.yaml,line=11::openFor is not a key\. Did you mean openTo\?$/m)
   assert.equal(JSON.parse(run([...args, '--json']).stdout).problems[0].line, 11)
-})
-test('one repository under either of its two names: main has the other one, and nothing lies there twice', () => {
-  const main = join(work, 'main'), list = join(main, 'company-org/repositories.yaml'), old = olderName('product-api-payments')
-  cpSync(join(work, 'company'), main, { recursive: true })
-  writeFileSync(list, readFileSync(list, 'utf8').replace('product-api-payments: checkout', `product-api-payments: {team: checkout, was: ${old}}`))
-  const check = (/** @type {string} */ name) => run([join(work, 'company/product-api-payments'), '--repository', name, '--main', main, ...story]).stdout
-  assert.equal(check(old), '1 file, 0 problems, 0 notes\n', 'a run that began before the repository got its name')
-  renameSync(join(main, 'product-api-payments'), join(main, old))
-  assert.equal(check('product-api-payments'), '1 file, 0 problems, 0 notes\n', 'main was read a minute earlier')
 })
 test('a folder that is not there, and a word that it does not know', () => {
   assert.equal(run([join(work, 'nowhere')]).status, 3)

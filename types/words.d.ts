@@ -70,23 +70,17 @@ export declare const takenWords: readonly string[];
 export declare const takenEndings: readonly ['-next', '-rw', '-ro', '-r'];
 /** Can no app be called so? It is a word, a repository or a program of ours, or begins like a repository. @param {string} name */
 export declare const isTakenForApps: (name: string) => boolean;
-/** The repository of the shared build, whose name stands in each of its signatures. Up to v1.1.0 it was called workflows, and what those versions signed still runs. @param {string} version */
-export declare const buildHome: (version: string) => "platform-workflows" | "workflows";
+/** The repository of the shared build. Its name stands in each of its signatures. */
+export declare const sharedBuild = "platform-workflows";
 /** The repository of an app: product-api-payments. @param {string} type one of componentTypes: what the app was made as, for good @param {string} app */
 export declare const appRepository: (type: string, app: string) => string;
 /**
- * The app that lives in a repository: payments for product-api-payments, and for each name that the repository had before.
- * Nothing for a repository of ours, and nothing for a name that no app can have: product-api-pave is not the app pave. @param {string} repository @returns {string | undefined}
+ * The app that a name means: payments for payments, and for its repository, product-api-payments.
+ * Nothing for a repository of ours, and nothing for a name that no app can have: product-api-pave is not the app pave. @param {string} name @returns {string | undefined}
  */
-export declare function appOf(repository: string): string | undefined;
+export declare function appOf(name: string): string | undefined;
 /** The name behind the front, also a wrong one: `appOf` says whether an app can be called so. @param {string} repository */
 export declare function withoutFront(repository: string): string;
-/**
- * Every name that the repository of an app has had, the newest first, such as product-api-payments. An image, a signature or
- * a record from before carries an older one, and nobody else ever gets it. Only for what is there already: whatever is made now has the first name.
- * @param {string} repository @returns {string[]}
- */
-export declare function namesOf(repository: string): string[];
 /** The one address of the demo. Everything else is made from it. */
 export declare const address = "pavedroads.localhost:7080";
 /**

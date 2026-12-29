@@ -1,5 +1,5 @@
 // What no schema can say about the other kinds of file.
-import { componentTypes, isTakenForTeams, longestName, namesOf, organisation, rolesOfOneTeam, sharedFileOf, title, withoutFront } from '../words.js'
+import { componentTypes, isTakenForTeams, longestName, organisation, rolesOfOneTeam, sharedFileOf, title, withoutFront } from '../words.js'
 import { hasTeam, taken, teamOf } from './app.js'
 import { teamOfLine } from './company.js'
 import { minutes, noApp, tell } from './hints.js'
@@ -211,8 +211,8 @@ export function checkList(doc, company, today) {
 }
 
 /**
- * The two names in a line of company-org/repositories.yaml: that of the repository, and `was`, the one that GitHub still has. Both have to lead to the same app, or somebody
- * could take the images and the history of another one. @param {Known} doc @param {string} repository @param {any} was @param {Map<string, string>} apps  the apps above, each with its repository
+ * The names in a line of company-org/repositories.yaml: that of the repository, and `was`, the one that GitHub still has. Only one of our own can get another name. The repository of an app
+ * keeps its own for good, or somebody could take the images and the history of another one. @param {Known} doc @param {string} repository @param {any} was @param {Map<string, string>} apps  the apps above, each with its repository
  */
 function checkHome(doc, repository, was, apps) {
   if (sharedFileOf(repository) !== 'app.yml') {
@@ -222,14 +222,13 @@ function checkHome(doc, repository, was, apps) {
     if (was !== undefined && !isOlder) doc.say([repository, 'was'], tell`${repository}: was says how this very repository was called before, and nothing else. No other one of ours can have that name now. Leave was out.`)
     return
   }
-  const app = withoutFront(repository), why = taken(app), above = apps.get(app), [name, ...before] = namesOf(repository)
+  const app = withoutFront(repository), why = taken(app), above = apps.get(app)
   if (/^(product|app)-/.test(app)) doc.say([repository], tell`${repository}: write product-<type>-<app>, such as product-api-payments. ` + `The types are ${componentTypes.join(', ')}.`)
   else if (why) doc.say([repository], why)
   else if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(app) || app.length > longestName) doc.say([repository], tell`${app}: use lower case, digits and hyphens, at most ${longestName}.`)
   else if (above) doc.say([repository], tell`${repository}: there is an app ${app} already, in ${above}. A name is given once, whatever the type.`)
   else if (repository === app) doc.say([repository], tell`${repository}: the repository of an app has product- and its type in front. Write product-api-${app}, or another type in place of api: ` + `${componentTypes.slice(1).join(', ')}.`)
-  else if (repository !== name) doc.say([repository], tell`${repository}: the repository of an app begins with product-. Write ${name}.`)
-  else if (was !== undefined && !before.includes(was)) doc.say([repository, 'was'], tell`${repository}: was can only say ${before[0]}, the name before of the same app. Nobody gets the place of another one.`)
+  else if (was !== undefined) doc.say([repository, 'was'], tell`${repository}: the repository of an app keeps its name for good. Leave was out.`)
   if (!above) apps.set(app, repository)
 }
 

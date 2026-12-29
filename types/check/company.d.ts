@@ -11,7 +11,6 @@ export type Known = Doc & {
 };
 export type Line = {
     repository: string;
-    was?: string;
     team?: string;
     retired?: string;
 };
@@ -20,8 +19,6 @@ export declare function kindOfPlace(file: string): {
     kind: Kind | List;
     name: string;
 } | undefined;
-/** Are these two one file? The one of an app stays the same when its repository gets another name. @param {string} a @param {string} b */
-export declare function isSameFile(a: string, b: string): boolean;
 /** The line of each app in company-org/repositories.yaml, by the name of the app. This is the only list that ties an app to its repository. A second line for one app is refused, so the first one counts. @param {any} list @returns {Map<string, Line>} */
 export declare function appsOf(list: any): Map<string, Line>;
 /** The team in a line of company-org/repositories.yaml: `checkout`, or `{team: checkout, retired: 2027-03-01}`. @param {any} line @returns {string | undefined} */
